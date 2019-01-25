@@ -1,15 +1,16 @@
 # **utime** Module
-<br><br>
+<br>
 
 The **utime** module provides functions for getting the current time and date, measuring time intervals, and for delays.
 
-**Time Epoch:** This port uses standard for POSIX systems epoch of 1970-01-01 00:00:00 UTC.
+**Time Epoch:** This port uses standard for POSIX systems epoch of **1970-01-01 00:00:00 UTC**.
 
-**Maintaining actual calendar date/time:** K210 RTC peripheral is used for maintaining the acctual date/time.<br>
+**Maintaining actual calendar date/time:** K210 RTC peripheral is used for maintaining the actual date/time.<br>
 The date/time information is lost after power is removed.<br>
 _Support for external RTC module is planned for some later time._
 
 <br>
+
 ## Methods
 <br>
 
@@ -58,6 +59,18 @@ Convert a tuple time representing a time as returned by `gmtime()` or `localtime
 `format` must be a string. Standard Python time formating should be used<br>
 If `local` argument is `True` (default), local time is used, if `False` gmtime is used.
 
+### `utime.time()`
+
+Returns the number of seconds, as an integer, since the Epoch (Jan 1, 1970) from system RTC peripheral.
+
+<br>
+
+***
+
+> For the sleep time up to 2000 us the sleep functions are blocking.<br>
+> For the sleep times greater than 2000 us, the functions do not block the execution of the other threads.<br>
+> Sleeping can be interrupted if the thread executing it receives the notification.<br>
+
 
 ### `utime.sleep( seconds )`
 
@@ -71,4 +84,33 @@ Sleep for the given number of milli seconds.<br>
 ### `utime.sleep_us( us )`
 
 Sleep for the given number of micro seconds.<br>
+
+***
+
+> All **`tick_*`** functions uses **64-bit** values and **never overflows**.<br>
+> Performing standard mathematical operations (+, -) or relational operators (<, <=, >, >=) directly on returned values is **allowed**.
+
+### `utime.ticks_cpu()`
+
+Returns the number of CPU clocks since the power was applied.
+
+### `utime.ticks_us()`
+
+Returns the number micro seconds since the power was applied.
+
+### `utime.ticks_ms()`
+
+Returns the number of milli seconds since the power was applied.
+
+### `utime.ticks_add(ticks, delta)`
+
+Offset ticks value by a given number, which can be either positive or negative.<br>
+This function is provided for compatibility with other MicroPython ports.<br>
+As ticks values never overflows, performing standard mathematical operations (+, -) on ticks values is allowed.
+
+### `utime.ticks_diff(ticks, delta)`
+
+Measure ticks difference between values returned from `ticks_ms()`, `ticks_us()`, or `ticks_cpu()`.<br>
+This function is provided for compatibility with other MicroPython ports.<br>
+As ticks values never overflows, performing standard mathematical operations (+, -) on ticks values is allowed.
 
