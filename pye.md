@@ -69,7 +69,7 @@ Optional named parameters:
 tabsize=n	Tab step (integer). The default is 4  
 undo=n	Size of the undo stack (integer). A value of 0 or False disables undo.  
 
-More details can be found in the doc file.<br>
+More details can be found in the [Pyboard Editor.pdf](https://github.com/loboris/MicroPython_K210_LoBo/wiki/files/Pyboard_Editor.pdf).<br>
 On reading files, tab characters
 are expanded to spaces with a tab size of 8, and trailing white space on a
 line will be discarded. Optionally, tabs can be written when saving the file, replacing
