@@ -9,20 +9,7 @@ Original source: [Micropython-Editor](https://github.com/robert-hh/Micropython-E
 
 **Description**
 
-A small text editor written in Python running on PYBoard, WiPy 1, the pycom.io
- modules like WipPy 2, Lopy, SiPy, ESP8266 modules and teensy 3.5/3.6, allowing
- to edit files locally. It is based on the editor widget of pfalcon at
- https://github.com/pfalcon/pyedit. I ported it to PyBoard, WiPy 1,
- ESP8266, Teensy, ESP32 and the Pycom.io devices, and added a few functions:
-
-- Use sys.stdin.read() and sys.stdout.write() for input and output of the Micropython version.
-- Changed the read keyboard function to comply with slow byte-by-byte input on serial lines.
-- Added support for Tab, BackTab, Save, Del and Backspace joining lines, Find,
-Replace, Goto Line, Undo, Get file, Auto-Indent, Set Flags, Copy/Delete & Paste, Indent, Un-Indent
-- Handling tab (0x09) on reading & writing files,
-- Added a status line, and single line prompts for Quit, Save, Find, Replace,
-Goto, Get file and Flag settings.
-- Optional support of the basic mouse functions scrolling up/down, setting the cursor and marking lines.
+A small text editor written in Python, allowing to edit files locally.
 
 The editor assumes a VT100 terminal. It works in Insert mode. The following list
 shows most of the commands:
