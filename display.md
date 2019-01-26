@@ -44,6 +44,10 @@ The following font constants are defined and can be used as font arguments:
 `FONT_Ubuntu`, `FONT_Comic`, `FONT_Minya`, `FONT_Tooney`, `FONT_Small`<br>
 `FONT_7seg`
 
+> External fonts (from file) can be used.<br>
+> Web application [**Font creator**](https://loboris.eu/ttf2fon/) is provided to convert any TTF or OpenType font to binary `.fon` file suitable for use with this module.<br>
+> Create the desired font, download it and copy to the internal file system. You can select it using `tft.font()` method.
+
 ## Touch panel
 
 Touch panels are **not** supported at the moment, but the support will be added later.
