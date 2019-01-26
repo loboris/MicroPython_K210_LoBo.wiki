@@ -255,6 +255,7 @@ _Only uncompressed RGB 24-bit with no color space information BMP images can be 
 **type**: optional, set the image type, constants *tft.JPG* or *tft.BMP* can be used. If not set, file extension and/or file content will be used to determine the image type.
 
 <br>
+
 ### `tft.setwin(x, y, x1, y1)`
 
 Set active display window to screen rectangle (x,y) - (x1,y1)
