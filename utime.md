@@ -85,6 +85,22 @@ Sleep for the given number of milli seconds.<br>
 
 Sleep for the given number of micro seconds.<br>
 
+### `utime.rsleep( seconds )`
+
+Sleep for the given number of seconds.<br>
+Seconds provided as integer or a floating-point (sleep for a fractional number of seconds) are accepted.<br>
+**Returns the actual sleep time**. If the sleep was interrupted, it will be less than requested.
+
+### `utime.rsleep_ms( ms )`
+
+Sleep for the given number of milli seconds.<br>
+**Returns the actual sleep time**. If the sleep was interrupted, it will be less than requested.
+
+### `utime.rsleep_us( us )`
+
+Sleep for the given number of micro seconds.<br>
+**Returns the actual sleep time**. If the sleep was interrupted, it will be less than requested.
+
 ***
 
 > All **`tick_*`** functions uses **64-bit** values and **never overflows**.<br>
