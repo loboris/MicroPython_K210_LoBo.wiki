@@ -313,5 +313,9 @@ Set the default background color<br>
 
 Set the default foreground color<br>
 
+### `tft.tft_setspeed(speed)`
+
+Set the display's SPI speed in Hz<br>
+Speeds form 1000000 to 16000000 Kz can be set.<br>
 
 ***
