@@ -7,6 +7,7 @@
 #### Downloads
 #### Modules
 * [[machine module|machine]]
+  * [[Pin|pin]]
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -19,3 +20,4 @@
 [utime]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/utime
 [machine]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/machine
 [pye]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pye
+[pin]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pin
