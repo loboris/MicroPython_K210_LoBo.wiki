@@ -29,7 +29,7 @@ The returned thread ID is used with most methods to access the created thread.<b
 | **`th_func`** | MicroPython object of type **function** (defined with **def**) or **bound_method** (defined as class method).<br>This is the main thread function which usualy runs  in infinite loop. See the _thread function template_ for more details. |
 | **`args`** | the thread positional arguments given as tuple of objects.<br>If the thread function requires no arguments, an empty tuple must be given - **()**<br> |
 | **`kwargs`** | **optional**; if used, must be given as dictionary of keyword arguments |
-| **`sameproc`** | **optional**; default: `True`.<br>If `True`, the new thread runs on the same processor as the main MicroPython thread, if `False`, the new thread rons on other processor. |
+| **`sameproc`** | **optional**; default: `True`.<br>If `True`, the new thread runs on the same processor as the main MicroPython thread, if `False`, the new thread rons on other processor.<br> **Running thread on different processor is not is not fully supported and not recommended at the moment** |
 | **`priority`** | **optional**; default: same as main thread.Sets the priority of the new FreeRTOS task in which the thread runs. |
 
 ```python
