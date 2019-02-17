@@ -49,7 +49,7 @@ The time returned is the UTC+0 time.
 This is inverse function of gmtime/localtime. It’s argument is a full 8-tuple which expresses a time as per gmtime/localtime. It returns an integer which is the number of seconds since Epoch (Jan 1, 1970).
 
 If the optional argument `tz` is provides, the local time zone is set.<br>
-The `tz` argument must be a time zone string, for example `"CET-1CEST,M3.5.0,M10.5.0/3"`.
+The `tz` argument must be a time integer in the rangs `-11` - `+12` (relative to UTC).<br>
 
 If the optional argument `setrtc` is `True`, the system RTC time is set.
 
