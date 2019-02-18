@@ -15,11 +15,16 @@ import display
 tft = display.TFT()
 ```
 
+## Framebuffer
+
+TFT module can draw to the display **directly** or using the **framebuffer**.<br>
+If frame buffer is used, no changes on the display will be visible until the `tft.show()` command is executed.<br>
+After initialization, the framebuffer is used and `tft.useFB()` command can be used to change the mode.
+
 ## Colors
 
-**Color** values are given as 24 bit integer numbers, 8-bit per color.
-
-For example: **0xFF0000** represents the RED color. Only upper 6 bits of the color component value is used.
+**Color** values are given as 16 bit integer numbers, coded as 5-6-5 RGB values.<br>
+For example: **0xF800** represents the RED color.
 
 The following color constants are defined and can be used as color arguments: 
 
@@ -61,20 +66,16 @@ Touch panels are **not** supported at the moment, but the support will be added 
 
 Initialize the SPI interface and set the warious operational modes.
 
-All arguments, except for **type** are **KW** arguments and must be entered as `arg=value`.<br>
-`opt_args` are optional, see the table bellow.
+All arguments are optional and of **KW** argument type and must be entered as `arg=value`.<br>
 
 | Argument | Description |
 | - | - |
-| type | _**required**_, sets the display controler type, for now this argument is **ignored**. |
+| type | _optional_, sets the display controler type, for now this argument is **ignored**. |
 | width | _optional_, default=240, display phisical width in pixels (display's **smaller** dimension). |
 | height | _optional_, default=320, display phisical height in pixels (display's **larger** dimension). |
-| speed | _optional_, default=10000000, SPI speed for display comunication in Hz. Maximal usable speed depends on display type and the wiring length |
-| backl_pin | _optional_, default=not used, pin to drive the backlight input on Display module, **do not use if the display module does not have some kind of backlight driver**, the display's backlight usualy needs more current than gpio can provide. |
-| backl_on | _optional_, default=0, polarity of *backl_pin* for backlight ON, 0 or 1 |
-| bgr | _optional_, default=True, set to True if the display panel has BGR matrix.<br>If you get inverted *RED* and *BLUE* colors, try to change this argument |
-| color_bits | _optional_, default=`COLOR_BITS16`; Set color mode to 24 or 16 bits.<br>Use constants `COLOR_BITS16` or `COLOR_BITS24`<br>Some display controllers, like ILI9488, does not support 16-bit colors. |
+| speed | _optional_, default=5000000, SPI speed for display comunication in Hz. Maximal usable speed depends on display type and the wiring length |
 | rot | optional, default=`LANDSCAPE`; Set the initial display orientation |
+| bgr | _optional_, default=True, set to True if the display panel has BGR matrix.<br>If you get inverted *RED* and *BLUE* colors, try to change this argument |
 | splash | _optional_, default=True; If set to False do not display "MicroPython" string in RGB colors atfter initialization |
 
 ### `tft.deinit()`
@@ -247,12 +248,14 @@ _Color space: YCbCr three components only. Gray scale image is not supported.<br
 _Sampling factor: 4:4:4, 4:2:2 or 4:2:0._
 * **BMP** images are supported.<br>
 _Only uncompressed RGB 24-bit with no color space information BMP images can be displayed._
+* **RAW** image format is supported.<br>
+Only fool screen images are supported for now, e.g. the saved framebuffer.
 * Constants **tft.CENTER**, **tft.BOTTOM**, **tft.RIGHT** can be used for x&y
 * **x** and **y** values can be negative
 
 **scale** (jpg): image scale factor: 0 to 3; if scale>0, image is scaled by factor 1/(2^scale) (1/2, 1/4 or 1/8)<br>
 **scale** (bmp): image scale factor: 0 to 7; if scale>0, image is scaled by factor 1/(scale+1)<br>
-**type**: optional, set the image type, constants *tft.JPG* or *tft.BMP* can be used. If not set, file extension and/or file content will be used to determine the image type.
+**type**: optional, set the image type, constants `tft.JPG`, `tft.BMP` or `tft.RAW` can be used. If not set, file extension and/or file content will be used to determine the image type.
 
 <br>
 
@@ -289,7 +292,7 @@ Return the active display window size, (width, height)
 ### `tft.hsb2rgb(hue, saturation, brightness)`
 
 Converts the components of a color, as specified by the HSB model, to an equivalent set of values for the default RGB model.<br>
-Returns 24-bit integer value suitable to be used as color argiment
+Returns 16-bit integer value suitable to be used as color argument
 
 Arguments
 * **hue**: float: any number, the floor of this number is subtracted from it to create a fraction between 0 and 1. This fractional number is then multiplied by 360 to produce the hue angle in the HSB color model.
@@ -317,5 +320,19 @@ Set the default foreground color<br>
 
 Set the display's SPI speed in Hz<br>
 Speeds form 1000000 to 16000000 Hz can be set.<br>
+
+### `tft.show()`
+
+Show (send to display) the current content of the frame buffer<br>
+Only executes if the current operating mode is framebuffer mode<br>
+
+### `tft.useFB(`True` | `False`)`
+
+Set the current operating mode to framebuffer mode or direct mode<br>
+
+### `tft.FBsave(file_name)`
+
+Save the current content of the framebuffer to file.<br>
+
 
 ***
