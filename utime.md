@@ -103,7 +103,7 @@ Sleep for the given number of micro seconds.<br>
 
 ***
 
-> All **`tick_*`** functions uses **64-bit** values and **never overflows**.<br>
+> All **`ticks_*`** functions uses **64-bit** values and **never overflows**.<br>
 > Performing standard mathematical operations (+, -) or relational operators (<, <=, >, >=) directly on returned values is **allowed**.
 
 ### `utime.ticks_cpu()`
