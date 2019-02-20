@@ -25,9 +25,20 @@ Based on *kendryte-freertos-sdk* (modified to include some needed features not y
 
 <br>
 
-Full Wiki pages with detailed instructions for build and usage will be available soon.
+***
+
+
+This MicroPython port was tested on **Siped's MAIX** boards.<br>
+Here are some links to the distributors:
+
+[Seed](https://www.seeedstudio.com/sipeed)<br>
+[AnalogLamb](https://www.analoglamb.com/product/sipeed-maix-bit-for-risc-v-aiiot-with-lcdcamera-development-board/)<br>
+[Banggood](https://www.banggood.com/search/sipeed.html?sbc=1) (prices to high)<br><br>
+It should also work on [Kendryte KD233](https://www.analoglamb.com/product/dual-core-risc-v-64bit-k210-ai-board-kendryte-kd233/), probably with some modifications, but it was not tested.
 
 ---
+
+<br><br>
 
 ### How to Build
 
