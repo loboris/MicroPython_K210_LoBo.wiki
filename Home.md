@@ -28,7 +28,7 @@ Based on *kendryte-freertos-sdk* (modified to include some needed features not y
 ***
 
 
-This MicroPython port was tested on **Siped's MAIX** boards.<br>
+This MicroPython port was tested on **Sipeed's MAIX** boards.<br>
 Here are some links to the distributors:
 
 [Seed](https://www.seeedstudio.com/sipeed)<br>
