@@ -85,7 +85,7 @@ Change */dev/ttyUSB0* to the port used to connect to the your board if needed.
 
 ---
 
-```
+```console
 M (1371) [MAIXPY]: Configuration loaded from flash
 M (9298) [MAIXPY]: Heaps: FreeRTOS=3840 KB (1196 KB free), MPy=2560 KB, other=379 KB
 
