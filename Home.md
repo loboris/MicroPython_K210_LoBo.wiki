@@ -65,8 +65,8 @@ You will not be able to use `git pull` to update the repository, but otherwise t
 ## Build the MicroPython firmware
 <br>
 
-> *Kendryte toolchain will be automatically downloaded and unpacked on* **first run** *of* **BUILD.sh** *script. It can take some time on slow Internet connection (~32 MB will be downloaded).*<br>
-> *kendryte-freertos-sdk* is included in the repository
+> _**Kendryte toolchain** will be automatically downloaded and unpacked on **first run** of **BUILD.sh** script.<br> It can take some time on slow Internet connection (~32 MB will be downloaded)._<br>
+> _**kendryte-freertos-sdk** is included in the repository._
 
 
 Change the working directory to **MicroPython_K210_LoBo/k210-freertos**.
@@ -76,7 +76,7 @@ To build the MicroPython firmware, run:
 ./BUILD.sh
 ```
 
-To flush the built firmware to your K210 board, run:
+To flash the built firmware to your K210 board, run:
 ```
 ./kflash.py -p /dev/ttyUSB0 -b 2000000 -t MaixPy.bin
 ```
