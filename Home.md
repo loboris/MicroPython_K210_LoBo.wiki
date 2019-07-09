@@ -22,6 +22,7 @@ Based on *kendryte-freertos-sdk* (modified to include some needed features not y
 * **Display** module ported from my [MicroPython for ESP32]
 (https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display) display module
 * Full **network** support for **WiFi** (based on ESP8266/ESP8285) and **GSM** modules.
+* **usqlite3** module, data base on internal flash or SD Card, in-memory database supported
 * **pye**, full screen file editor (as python frozen module) is provided
 * **MPyTerm**, serial terminal emulator specially designed for MicroPython is provided.<br>
 Included are commands to syncronize MicroPython time from PC, change the REPL baudrate, transfer files to/from MicroPython filesystem (including transfering whole directories).<br>Fast block file transfer is used, protected with CRC.
