@@ -98,11 +98,10 @@ M (9298) [MAIXPY]: Heaps: FreeRTOS=3840 KB (1196 KB free), MPy=2560 KB, other=37
 |_|  |_| /_/    \_\ |_____| /_/ \_\ |_|         |_|
 ------------------------------------------------------
 
-MaixPy-FreeRTOS by LoBo v1.11.3
+MaixPy-FreeRTOS by LoBo v1.11.4
 -------------------------------
-MicroPython 1.11.3 (c593f64-dirty) built on 2019-07-03; Sipeed_board with Kendryte-K210
+MicroPython 1.11.4 (ac4b72e-dirty) built on 2019-07-09; Sipeed_board with Kendryte-K210
 Type "help()" for more information.
->>> 
 >>> help('modules')
 __main__          io                sys               upip_utarfile
 _thread           json              time              upysh
