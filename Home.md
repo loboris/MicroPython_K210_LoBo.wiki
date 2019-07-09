@@ -110,13 +110,13 @@ array             machine           ubinascii         urandom
 binascii          math              ucollections      ure
 board             microWebSocket    ucryptolib        uselect
 builtins          microWebSrv       uctypes           usocket
-cmath             microWebTemplate  uerrno            ustruct
-collections       micropython       uftpserver        utime
-display           network           uhashlib          utimeq
-font10            os                uheapq            uzlib
-font6             pye               uio               writer
-framebuf          re                ujson             ymodem
-freesans20        socket            uos
+cmath             microWebTemplate  uerrno            usqlite3
+collections       micropython       uftpserver        ustruct
+display           network           uhashlib          utime
+font10            os                uheapq            utimeq
+font6             pye               uio               uzlib
+framebuf          re                ujson             writer
+freesans20        socket            uos               ymodem
 gc                ssd1306           upip
 Plus any modules on the filesystem
 >>> 
