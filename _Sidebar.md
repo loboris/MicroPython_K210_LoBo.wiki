@@ -10,6 +10,7 @@
   * [[Pin|pin]]
   * [[I2C|i2c]]
   * [[SPI|spi]]
+  * [[UART|uart]]
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -25,3 +26,4 @@
 [pin]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pin
 [i2c]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/i2c
 [spi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/spi
+[uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
