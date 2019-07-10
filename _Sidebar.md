@@ -8,6 +8,7 @@
 #### Modules
 * [[machine module|machine]]
   * [[Pin|pin]]
+  * [[I2C|i2c]]
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -21,3 +22,4 @@
 [machine]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/machine
 [pye]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pye
 [pin]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pin
+[i2c]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/i2c
