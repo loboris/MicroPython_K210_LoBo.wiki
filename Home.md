@@ -69,6 +69,9 @@ You will not be able to use `git pull` to update the repository, but otherwise t
 > _**Kendryte toolchain** will be automatically downloaded and unpacked on **first run** of **BUILD.sh** script.<br> It can take some time on slow Internet connection (~32 MB will be downloaded)._<br>
 > _**kendryte-freertos-sdk** is included in the repository._
 
+> depending on your Linux installation, you may need to install some packages:
+> ```
+> sudo apt install cmake, build-essential, xz-utils
 
 Change the working directory to **MicroPython_K210_LoBo/k210-freertos**.
 
