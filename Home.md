@@ -74,7 +74,7 @@ You will not be able to use `git pull` to update the repository, but otherwise t
 ## Build the MicroPython firmware
 <br>
 
-> depending on your Linux installation, you may need to install some packages:
+> Depending on your Linux installation, you may need to install some additional packages:
 > ```
 > sudo apt install git, cmake, build-essential, xz-utils, python3, python3-serial
 
