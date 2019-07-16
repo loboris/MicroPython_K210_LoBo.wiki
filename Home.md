@@ -51,8 +51,8 @@ It should also work on [Kendryte KD233](https://www.analoglamb.com/product/dual-
 
 ---
 
-> Building on Windows
-> The build system is designe and tested to run on **Linux**<br>
+> **Building on Windows**<br>
+> The build system is designed and tested to run on **Linux**<br>
 > If you want/need to run on Windows, you have two choices:
 > * Install Linux distribution (Ubuntu 18.04 recommended) in virtual machine
 > * On Windows 10 64-bit, instal WSL ([Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)) (_recommended_).<br>It was tested and runs very good.
@@ -74,12 +74,12 @@ You will not be able to use `git pull` to update the repository, but otherwise t
 ## Build the MicroPython firmware
 <br>
 
-> _**Kendryte toolchain** will be automatically downloaded and unpacked on **first run** of **BUILD.sh** script.<br> It can take some time on slow Internet connection (~32 MB will be downloaded)._<br>
-> _**kendryte-freertos-sdk** is included in the repository._
-
 > depending on your Linux installation, you may need to install some packages:
 > ```
-> sudo apt install cmake, build-essential, xz-utils
+> sudo apt install git, cmake, build-essential, xz-utils, python3, python3-serial
+
+> _**Kendryte toolchain** will be automatically downloaded and unpacked on **first run** of **BUILD.sh** script.<br> It can take some time on slow Internet connection (~32 MB will be downloaded)._<br>
+> _**kendryte-freertos-sdk** is included in the repository._
 
 Change the working directory to **MicroPython_K210_LoBo/k210-freertos**.
 
