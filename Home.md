@@ -54,8 +54,8 @@ It should also work on [Kendryte KD233](https://www.analoglamb.com/product/dual-
 > **Building on Windows**<br>
 > The build system is designed and tested to run on **Linux**<br>
 > If you want/need to run on Windows, you have two choices:
-> * Install Linux distribution (Ubuntu 18.04 recommended) in virtual machine
-> * On Windows 10 64-bit, instal WSL ([Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)) (_recommended_).<br>It was tested and runs very good.
+> * Install Linux distribution (_Ubuntu 18.04 recommended_) in virtual machine
+> * On Windows 10 64-bit, instal WSL ([Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)) (_Ubuntu 18.04 recommended_).<br>It was tested and runs very good.<br>This is recommended way of running the build on Windows.
 
 ---
 
