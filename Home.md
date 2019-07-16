@@ -26,7 +26,7 @@ Based on *kendryte-freertos-sdk* (modified to include some needed features not y
 * **pye**, full screen file editor (as python frozen module) is provided
 * **MPyTerm**, serial terminal emulator specially designed for MicroPython is provided.<br>
 Included are commands to syncronize MicroPython time from PC, change the REPL baudrate, transfer files to/from MicroPython filesystem (including transfering whole directories).<br>Fast block file transfer is used, protected with CRC.
-* **Eclipse** project files included.<br>To include it into Eclipse goto:<br> `File->Import->General->Existing Projects into Workspace`<br>`Select root directory` [select *MicroPython_K210_LoBo* directory]<br>`Finish`.<br>**Rebuild index**.
+* **Eclipse** project files included.<br>To include it into Eclipse goto:<br> `File->Import->General->Existing Projects into Workspace`<br>`Select root directory` [select *MicroPython_K210_LoBo* directory]<br>`Finish`.<br>**Rebuild index**<br>Execute `Index->Freshen All Files`.
 * Many modules from my [MicroPython for ESP32](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki) port are already ported, porting some others is planned.
 * _More to come soon ..._
 
