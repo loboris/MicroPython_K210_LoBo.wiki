@@ -6,7 +6,12 @@
 > *Modules providing support for still unsupported K210 peripherals will be implemented soon*
 > 
 
-<br>
+***
+
+> For discussion about this MicroPython port please wisit the [dedicated Forum](https://loboris.eu/forum/forumdisplay.php?fid=17)
+
+
+***
 
 This implementation is based on [**MaixPy**](https://github.com/sipeed/MaixPy)<br>
 Based on *kendryte-freertos-sdk* (modified to include some needed features not yet implemented) it brings many new features:
