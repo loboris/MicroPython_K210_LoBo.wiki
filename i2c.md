@@ -84,14 +84,13 @@ Size of `buf` bytes are read.<br>
 Can only be used in **master** mode.
 <br><br>
 
-### `i2c.writeto(addr, buf [,stop=True])`
+### `i2c.writeto(addr, buf)`
 
 Write the content of the buffer object `buf` to the i2c device with address `adr`<br>
-If optional `stop` argument is set to `False`, the stop signal is not issued.<br>
 Can only be used in **master** mode.
 <br><br>
 
-### `į2c.readfrom_mem(addr, memaddr, n, adrlen, stop)`
+### `į2c.readfrom_mem(addr, memaddr, n, adrlen)`
 
 | Argument | Description |
 | - | - |
@@ -105,7 +104,7 @@ Bytearray of read bytes is returned.<br>
 Can only be used in **master** mode.
 <br><br>
 
-### `į2c.readfrom_mem_into(addr, memaddr, buf, adrlen, stop)`
+### `į2c.readfrom_mem_into(addr, memaddr, buf, adrlen)`
 
 | Argument | Description |
 | - | - |
