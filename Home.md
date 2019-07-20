@@ -93,12 +93,134 @@ To build the MicroPython firmware, run:
 ./BUILD.sh
 ```
 
-To flash the built firmware to your K210 board, run:
+---
+
+Here is example of clone session:
+```
+boris@UbuntuMate:~$ git clone https://github.com/loboris/MicroPython_K210_LoBo.git
+Kloniranje u 'MicroPython_K210_LoBo'...
+remote: Enumerating objects: 112, done.
+remote: Counting objects: 100% (112/112), done.
+remote: Compressing objects: 100% (103/103), done.
+remote: Total 2232 (delta 9), reused 53 (delta 6), pack-reused 2120
+Primanje objekata: 100% (2232/2232), 36.72 MiB | 7.63 MiB/s, završeno.
+Razrješavanja delta: 100% (812/812), završeno.
+boris@UbuntuMate:~$ cd MicroPython_K210_LoBo/k210-freertos
+boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ ./BUILD.sh
+Downloading kendryte-toolchain, please wait ...
+Unpacking kendryte-toolchain
+'kendryte-toolchain' prepared, ready to build
+===[ 'mklfs' created ]===
+===[ BUILDING MicroPython FIRMWARE ]===
+.
+.
+===[ Creating 'MaixPy.kfpkg' ]===
+===[ kfpkg created ]===
+
+------------------------------------------------
+   text	   data	    bss	    dec	    hex	filename
+1400486	  45745	4007272	5453503	 5336bf	MaixPy
+------------------------------------------------
+
+============================
+====== Build finished ======
+            version: 1.11.5
+ Firmware file size: 1454080
+ Flash FS starts at: 4194304
+============================
+boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ 
+
+```
+The build process by default runs silently. If you wont to see more messages run with the `-V` option.
+```
+boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ ./BUILD.sh -V
+===[ 'mklfs' created ]===
+===[ BUILDING MicroPython FIRMWARE ]===
+.
+.
+-----[ source k210_env ... ]-----
+-----[ k210_env export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin/ ... ]------
+=====[ PLATFORM_MK ./mpy_support/k210.mk ./platform/drivers/k210.mk ./third_party/k210.mk ./third_party/spiffs/k210.mk ./k210.mk ]=====
+=====[ Compiling  docs mpy_support platform third_party ... ]=====
+=====[ compile  docs mpy_support platform third_party . ]=====
+=====[ AllDirs  ... ]======
+=====[ drivers/ ]======
+=====[ sdk/ ]======
+=====[ CUR_DIR  ... ]=====
+-- Check for RISCV toolchain ...
+-- Using /home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin RISCV toolchain
+-- The C compiler identification is GNU 8.2.0
+-- The CXX compiler identification is GNU 8.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/boris/MicroPython_K210_LoBo/k210-freertos/platform/sdk/build
+Scanning dependencies of target hal
+[  3%] Built target hal
+Scanning dependencies of target lwipcore
+[ 65%] Built target lwipcore
+...
+...
+=====[ update mk file ... ]=====
+=====[ CUR_DIR  ... ]======
+GEN build/genhdr/mpversion.h
+GEN build/genhdr/moduledefs.h
+GEN build/genhdr/qstr.i.last
+GEN build/genhdr/qstr.split
+GEN build/genhdr/qstrdefs.collected.h
+QSTR updated
+GEN build/genhdr/qstrdefs.generated.h
+CC ../../micropython/py/mpstate.c
+CC ../../micropython/py/nlr.c
+CC ../../micropython/py/nlrx86.c
+CC ../../micropython/py/nlrx64.c
+CC ../../micropython/py/nlrthumb.c
+CC ../../micropython/py/nlrxtensa.c
+CC ../../micropython/py/nlrsetjmp.c
+CC ../../micropython/py/malloc.c
+CC ../../micropython/py/gc.c
+...
+...
+CC ../../micropython/lib/netutils/netutils.c
+CC ../../micropython/lib/timeutils/timeutils.c
+CC ../../micropython/lib/utils/sys_stdio_mphal.c
+/home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin/riscv64-unknown-elf-objcopy --output-format=binary MaixPy MaixPy.bin
+/home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin/riscv64-unknown-elf-size MaixPy
+   text	   data	    bss	    dec	    hex	filename
+1400486	  45745	4007272	5453503	 5336bf	MaixPy
+===[ Creating 'MaixPy.kfpkg' ]===
+===[ kfpkg created ]===
+
+------------------------------------------------
+   text	   data	    bss	    dec	    hex	filename
+1400486	  45745	4007272	5453503	 5336bf	MaixPy
+------------------------------------------------
+
+============================
+====== Build finished ======
+            version: 1.11.5
+ Firmware file size: 1454080
+ Flash FS starts at: 4194304
+============================
+boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ 
+```
+
+---
+
+**To flash the built firmware to your K210 board, run:**
 ```
 ./kflash.py -p /dev/ttyUSB0 -b 2000000 -t MaixPy.bin
 ```
 
-Change */dev/ttyUSB0* to the port used to connect to the your board if needed.
+Change */dev/ttyUSB0* to the port used to connect to the your board if needed.<br>
+With `-t` option, the `MPyTerm` terminal emulator will be started and the board reseted after successful flash.
 
 ---
 
