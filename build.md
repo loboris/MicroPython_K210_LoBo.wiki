@@ -12,6 +12,11 @@
 
 ---
 
+> Some issues were reported when running the build on other than Ubuntu distributions.<br>
+> Until solved, if you have issues (please report), either install Ubuntu in virtual machine, or, if you are familiar with **Docker**, use the Docker image **`loboris/ubuntu_micropython`**.<br>The image has everithing installed to run the build, runs as user `mpy` and starts in `/home/mpy/MicroPython_K210_LoBo/k210-freertos`.
+
+---
+
 ## Clone the MicroPython repository
 
 ```
