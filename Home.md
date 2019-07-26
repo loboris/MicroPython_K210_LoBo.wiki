@@ -21,7 +21,9 @@ This implementation was based on Sipeed [**MaixPy**](https://github.com/sipeed/M
 * **MicroPython core** based on **latest release** build from [main Micropython repository](https://github.com/micropython/micropython)<br>Unchanged except for the *thread* support and other changes needed to work with 64-bit RISC-V.
 * Running **two** independent **Micropython instances** on **two K210 cores** is supported.<br>Rich set of functions for data exchange between instances is provided.
 * Refactored **_thread** module with many new features, based on my [MicroPython for ESP32](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread) _thread module
-* Full support for **LittleFS** as default file system on internal Flash.<br>SPIFFS is also supported (with directories support) and can be selected when building.
+* Full support for **LittleFS** as default file system on internal Flash.<br>
+LittleFS **file system image** can be prepared on host and flashed to the board.<br>
+SPIFFS is also supported (with directories support) and can be selected when building.
 * Full support for Fat32 file system on **external SD Card**
 * Full **file timestamp** support for LittleFS, SPIFFS and Fat32
 * **uart** module, compatible with the uart module on my ESP32 port<br>buffered, interrupt based input with callbacks on events
