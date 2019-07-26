@@ -13,22 +13,47 @@
 
 ***
 
-This implementation is based on [**MaixPy**](https://github.com/sipeed/MaixPy)<br>
-Based on *kendryte-freertos-sdk* (modified to include some needed features not yet implemented) it brings many new features:
+This implementation is based on Sipeed [**MaixPy**](https://github.com/sipeed/MaixPy)<br>
 
-* MicroPython core based on latest release build from [main Micropython repository](https://github.com/micropython/micropython), unchanged except for the thread support and other changes needed to work with 64-bit RISC-V.
-* Running **two** independent Micropython instances on two K210 cores is supported.<br>Data exchange between instances is supported.
+### Main features:
+
+* Based on **kendryte-freertos-sdk**, modified to include some needed features not yet implemented and enhenced drivers support
+* **MicroPython core** based on **latest release** build from [main Micropython repository](https://github.com/micropython/micropython)<br>Unchanged except for the *thread* support and other changes needed to work with 64-bit RISC-V.
+* Running **two** independent **Micropython instances** on **two K210 cores** is supported.<br>Rich set of functions for data exchange between instances is provided.
 * Refactored **_thread** module with many new features, based on my [MicroPython for ESP32](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/thread) _thread module
-* Full support for **LittleFS** on internal Flash.<br>SPIFFS is also supported (with directories support) and can be selected when building.
-* Full support for Fat32 file system on external SD Card
-* Full filesystem timestamp support for LittleFS, SPIFFS and Fat32
+* Full support for **LittleFS** as default file system on internal Flash.<br>SPIFFS is also supported (with directories support) and can be selected when building.
+* Full support for Fat32 file system on **external SD Card**
+* Full **file timestamp** support for LittleFS, SPIFFS and Fat32
+* **uart** module, compatible with the uart module on my ESP32 port<br>buffered, interrupt based input with callbacks on events
+* **Pin** module, compatible with the Pin module on my ESP32 port
+* **i2c** module, **master** & **slave**, compatible with the i2c module on my ESP32 port<br>SSD1306 module provided as MicroPython frozen module
+* **spi** module, **master** & **slave**, compatible with the spi module on my ESP32 port with added slave support
+* **WS2812** (neopyxel) support, using **spi** module
 * **ymodem** module for file transfer to/from K210 board using ymodem protocol is provided
 * **uhashlib** and **ucryptolib** using K210 hardware AES are implemented
-* **Display** module ported from my [MicroPython for ESP32]
-(https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display) display module
+* **Display** module ported from my [MicroPython for ESP32](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/wiki/display) display module<br>Rich set of drawing methods, direct write or **framebuffer**, *jpeg*, *bmp* and *raw* image format<br>Flexible fonts support (fixed width and proportional) with user fonts loadable from file (online *Font creator* provided)
 * Full **network** support for **WiFi** (based on ESP8266/ESP8285) and **GSM** modules.
+  * My own **ESP8266/ESP8285 firmware** is provided with enhanced features and OTA firmware update support
+  * **PPPoS** support for GSM modules
+  * full **SMS** support for GSM modules with collbacks on SMS receive
+  * flexible and feature rich **AT command** method is provided for both WiFi and GSM modules
+  * Full MicroPython **socket module** compatibility, with some additional features. FTP Server and Web Server examples are available.
+  * **urequests** module (written in C) supporting all http request methods, http and https ( SSL/TLS, on WiFi, only)
+  * Full featured **mqtt module** (written in C) with callbacks on all events
+  * **FTP Server** and **Web Server** provided as **frozen modules**
 * **usqlite3** module, data base on internal flash or SD Card, in-memory database supported
-* **pye**, full screen file editor (as python frozen module) is provided
+* **Boot menu**, invoked by external pin, is provided which can help solve some issues.<br>Options to prevent loading of *boot.py* and/or *main.py*, force format of the internal file system, load the default configuation ...
+* Many **configuration options** can be configured directly from MicroPython:
+  * running two MicroPython instances
+  * heap and stack sizes
+  * using PyStack
+  * default CPU frequency
+  * default REPL baudrate
+  * boot menu pin
+  * default log level
+  * using ansi colors
+  * MicroPython VM divisor
+* **pye**, full screen file editor (as MicroPython **frozen module**) is provided
 * **MPyTerm**, serial terminal emulator specially designed for MicroPython is provided.<br>
 Included are commands to syncronize MicroPython time from PC, change the REPL baudrate, transfer files to/from MicroPython filesystem (including transfering whole directories).<br>Fast block file transfer is used, protected with CRC.
 * **Eclipse** project files included.<br>To include it into Eclipse goto:<br> `File->Import->General->Existing Projects into Workspace`<br>`Select root directory` [select *MicroPython_K210_LoBo* directory]<br>`Finish`.<br>Rebuild index<br>Execute `Index->Freshen All Files`.
