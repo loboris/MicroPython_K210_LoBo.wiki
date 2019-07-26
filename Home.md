@@ -13,7 +13,7 @@
 
 ***
 
-This implementation is based on Sipeed [**MaixPy**](https://github.com/sipeed/MaixPy)<br>
+This implementation was based on Sipeed [**MaixPy**](https://github.com/sipeed/MaixPy), but it deverged from it and is now a completely independent project.<br>
 
 ### Main features:
 
