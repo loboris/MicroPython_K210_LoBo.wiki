@@ -4,6 +4,7 @@
 
 * [[Home|home]]
 #### Building
+* [[How to|build]]
 #### Downloads
 #### Modules
 * [[machine module|machine]]
@@ -27,3 +28,4 @@
 [i2c]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/i2c
 [spi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/spi
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
+[build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
