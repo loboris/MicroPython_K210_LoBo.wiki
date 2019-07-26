@@ -92,6 +92,10 @@ To build the MicroPython firmware, run:
 ```
 ./BUILD.sh
 ```
+`BUILD.sh` accepts some arguments:<br>
+`-v` build verbose (show some info during build)<br>
+`-V` be more verbose<br>
+`-jN` build using multiple threads, if set, the build will be much faster (`N`=2~8)
 
 ---
 
@@ -131,7 +135,7 @@ Unpacking kendryte-toolchain
 boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ 
 
 ```
-The build process by default runs silently. If you wont to see more messages run with the `-V` option.
+The build process by default runs silently. If you wont to see more messages run with the `-v` option.
 ```
 boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ ./BUILD.sh -V
 ===[ 'mklfs' created ]===
