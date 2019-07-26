@@ -2,7 +2,7 @@
 
 
 > This MicroPython port is now in a stable phase, but some bugs and issues can be expected, please report<br>
-> All standard MicroPython functionality and modules are implemented, as well as advanced thread support, file system support and display module.<br>
+> All standard MicroPython functionality and modules are implemented, as well as advanced thread support, file system support, display module, nettwork, enhanced K210 peripheral support ...<br>
 > *Modules providing support for still unsupported K210 peripherals will be implemented soon*
 > 
 
