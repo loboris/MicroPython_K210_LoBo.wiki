@@ -17,6 +17,8 @@
 
 ---
 
+<br>
+
 ## Clone the MicroPython repository
 
 ```
@@ -171,16 +173,23 @@ boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$
 
 ---
 
+<br>
+
+## Flash the built firmware to K210 board
+
 **To flash the built firmware to your K210 board, run:**
 ```
 ./kflash.py -p /dev/ttyUSB0 -b 2000000 -t MaixPy.bin
 ```
 
-Change */dev/ttyUSB0* to the port used to connect to the your board if needed.<br>
+Change */dev/ttyUSB0* to the port used to connect to the board if needed.<br>
 With `-t` option, the `MPyTerm` terminal emulator will be started and the board reseted after successful flash.
 
 ---
 
+<br>
+
+MicroPython session example:
 ```console
 M (1371) [MAIXPY]: Configuration loaded from flash
 M (9298) [MAIXPY]: Heaps: FreeRTOS=3840 KB (1196 KB free), MPy=2560 KB, other=379 KB
