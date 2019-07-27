@@ -94,10 +94,17 @@ Returns bytearray containing the slave buffer data<br>
 Set the callback function to be executed on slave events.<br>
 If `function=None`, disables the callback if previously enabled.
 
+<br>
 
 ```python
 import machine
+# This will create 8K slave buffer
 s=machine.SPI(machine.SPI.SPI_SLAVE, mosi=15, miso=16, sck=10, cs=9, slave_buffer=8192)
+# We can use slave buffer allocated on MicroPython heap
+# This, for example creates 512K bytearray which is used as slave buffer
+#sbuffer = bytearray(512*1024)
+#s=machine.SPI(machine.SPI.SPI_SLAVE, mosi=15, miso=16, sck=10, cs=9, slave_buffer=sbuffer)
+
 
 buff = b'12345678abcdefghijklmnoprstuvzABCDEFGHIJKLMNOPRSTUVZ'
 s.fillbuffer(ord('@'))
@@ -142,7 +149,7 @@ def spicb(res):
     else:
         command = "None"
 
-    print(res)
+    #print(res)
     print("SPI command: {}, status: {}".format(command, stat))
     if cmd > 4 and err == 0:
         print("    Address={}, length={}".format(res[2], res[3]))
