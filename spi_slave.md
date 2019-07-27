@@ -12,6 +12,8 @@ Slave mode allows other SPI **masters** to acces the K210 slave buffer memory.
 Slave buffer can be configured as memory area of 512B ~ 1MB, with optional **read only** area at the end of the buffer.<br>
 Master can **read from** or **write to** slave buffer (except to the read only area.<br>
 
+_**Maximal supported SPI clock (from master) is 24 MHz**_
+
 ***
 
 ### Master <-> Slave connection
@@ -62,8 +64,8 @@ The following commands are accepted by K210 SPI slave:
 | Command code | Command | Description |
 | :---: | :--- | :--- |
 | 1 | `SLAVE_CMD_TEST` | Test command, slave responds by sending requeste number of bytes of requested value<br>**address** field must be set to the requested byte balue (0~255)<br>**size** field must be set to the requested number of bytes |
-| 2 | `SLAVE_CMD_INFO` | Request K210 SPI slave info<br>Slave send the 18-byte info block containing the slave driver version, size of the slave buffer and size of the read only area<br>See below for more information |
-| 3 | `SLAVE_CMD_STATUS` | Request the status of the previously executed command<br>Slave responds by sending 26-bytes status block<br>See below for more information |
+| 2 | `SLAVE_CMD_INFO` | Request K210 SPI slave info<br>Slave send the 18-byte info block containing the slave driver version, size of the slave buffer and size of the read only area<br>See _slave example_ for more information |
+| 3 | `SLAVE_CMD_STATUS` | Request the status of the previously executed command<br>Slave responds by sending 26-bytes status block<br>See _slave example_ for more information |
 | 4 | `SLAVE_CMD_WRITE` | Master writes data block to slave buffer.<br>**address** field must be set to the slave buffer address<br>**size** field must be set to the data block size |
 | 5 | `SLAVE_CMD_WRITE_CSUM` | Master writes data block to slave buffer.<br>**address** field must be set to the slave buffer address<br>**size** field must be set to the data block size<br>2-bytes CRC16 csum must be appended to the data block  by the master |
 | 6 | `SLAVE_CMD_READ` | Master reads data block from slave buffer.<br>**address** field must be set to the slave buffer address<br>**size** field must be set to the data block size |
