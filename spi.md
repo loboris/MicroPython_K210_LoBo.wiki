@@ -1,6 +1,4 @@
 
-### ...Editing in progress...
-
 # **machine** Module
 
 ## Class **SPI**
@@ -20,9 +18,10 @@ K210 SPI interface can operate in **4-line** or **3-line** mode.<br>
 ## Create the SPI instance object
 
 ### `spi = machine.spi(spihost, args)`
+<br>
 
 | Argument | Description |
-| - | - |
+| :---: | :--- |
 | `id` | SPI ID; following id's can be used:<br>`machine.SPI.SPI0` hardware SPI  #0<br>`machine.SPI.SPI1` hardware SPI #1<br>`machine.SPI.SPI_SLAVE` hardware SPI **slave**<br>`machine.SPI.WS2812_0` hardware SPI #0 in WS2812 mode<br>`machine.SPI.WS2812_1` hardware SPI #1 in WS2812 mode<br>Default: `machine.SPI.SPI1` |
 | `mosi` | SPI **MOSI** pin; Any valid and used K210 pin<br>mandatory in all operating modes |
 | `miso` | SPI **MISO** pin; Any valid and used K210 pin<br>not used in WS2812 operating mode<br>mandatory in MASTER operating mode if `duplex`=True<br>optional in MASTER operating mode if `duplex`=False. If not set SPI master operates in 3-line mode<br>optional in SLAVE operating mode. If not set SPI slave operates in 3-line mode |
@@ -35,8 +34,24 @@ K210 SPI interface can operate in **4-line** or **3-line** mode.<br>
 | `firstbit` | Send MSB or LSB bit first; default: MSB<br>use constants `machine.spi.MSB` or `machine.spi.LSB`<br>Default: `machine.spi.MSB` |
 | `duplex` | Select wether SPI operates in **fullduplex** or **halfduplex** mode<br>In **fullduplex** mode SPI writes and reads data at the same time<br>In **halfduplex** mode SPI writes data first, then reads data. If `miso` is not set, data are read and written over the same pin (`mosi`)<br>Default: `True`<br>not used in SLAVE operating mode, SPI always operates in half-duplex mode |
 | `bits` | Number of bits; range: 4 - 32<br>Default: 8 |
+| `slave_buffer` | Slave buffer<br>Optional, if not provided default slave buffer of 1024 bytes will be created<br>If **integer** is provided, slave buffer of requested size will be created; range: 512B ~ 1MB<br>If MicroPython **buffer object** is provided it will be used as slave buffer<br>Only used in SLAVE operating mode |
+| `slave_rolen` | size of the **read only** area at the end of the slave buffer<br>Only used in SLAVE operating mode |
+| `ws2812_num` | Optional; number of pixels used<br>Default: `1`<br>only used in WS2812 operating mode |
+| `ws2812_lo` | Optional; **LOW** time in ns<br>Default: `400`<br>only used in WS2812 operating mode |
+| `ws2812_hi` | Optional; **HI** time in ns<br>Default: `850`<br>only used in WS2812 operating mode |
+| `ws2812_reset` | Optional; **RESET** time in ns<br>Default: `80000`<br>only used in WS2812 operating mode |
+| `ws2812_white` | Optional; RGBW neopixel is used<br>Default: `False`<br>only used in WS2812 operating mode |
 
-All arguments, except for `id` are **KW** arguments and must be entered as `arg=value`.<br>
+<br>All arguments, except for `id` are **KW** arguments and must be entered as `arg=value`.<br>
+
+<br>
+
+### `spi.init(args)`
+
+Change the SPI operating parameters.<br>
+Only the following subset of arguments is accepted:<br>
+`baudrate`, `firstbit`, `duplex`<br>
+`ws2812_num`, `ws2812_lo`, `ws2812_hi`, `ws2812_reset`, `ws2812_white`
 
 <br>
 
@@ -77,21 +92,12 @@ Returns `True` on success, `False` ion error<br>
 
 <br>
 
-### `spi.write_readinto(wr_buf, rd_buf)`
+### `spi.write_readinto(wr_buf, rd_buf [, delay])`
 
-Write bytes from buffer object `wr_buf` to the SPI device and reads from SPI device into buffer object `rd_buf`.<br>
+Writes bytes from buffer object `wr_buf` to the SPI device and reads from SPI device into buffer object `rd_buf`.<br>
 The lenghts of `wr_buf` and `rd_buf` can be different.<br>
-In **fullduplex** mode write and read are simultaneous. In **halfduplex** mode the data are first written to the device, then read from it.<br>
+In **fullduplex** mode write and read are simultaneous.<br>
+In **halfduplex** mode the data are first written to the device, then read from it.<br>
+If the optional argument `delay` is provided, a delay of `delay` us is inserted between write and read (in **half-duplex** mode).<br>
 Returns `True` on success, `False` ion error<br>
-
-<br>
-
-
-## Slave mode
-
-soon...
-
-## WS2812 mode
-
-soon...
 
