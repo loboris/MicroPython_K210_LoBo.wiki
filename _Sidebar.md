@@ -12,6 +12,7 @@
   * [[I2C|i2c]]
   * [[SPI|spi]]
     * [[Slave mode|spi_slave]]
+    * [[Slave example|slave_example]]
   * [[UART|uart]]
 * [[utime module|utime]]
 * [[Display module|display]]
@@ -29,5 +30,6 @@
 [i2c]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/i2c
 [spi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/spi
 [spi_slave]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/spi_slave
+[slave_example]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/slave_example
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
