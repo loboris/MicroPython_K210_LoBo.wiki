@@ -12,6 +12,17 @@ Slave mode allows other SPI **masters** to acces the K210 slave buffer memory.
 Slave buffer can be configured as memory area of 512B ~ 1MB, with optional **read only** area at the end of the buffer.<br>
 Master can **read from** or **write to** slave buffer (except to the read only area.<br>
 
+***
+
+### Master <-> Slave connection
+
+If **master** device supports **3-line** SPI mode, master and slave can be connected by only 3 lines:<br>
+`MOSI`, `SCK` and `CS`.<br>
+If **master** device does not support **3-line** mode, K210 slave must be configured for **4-line** communication (`MISO` used) and master and slave must be connected by 4-lines:<br>
+`MOSI`, `MISO`, `SCK` and `CS`.<br>
+
+***
+
 Master <-> Slave communication is performed using the simple communication protocol:<br>
 
 * Master sends to the slave a command block requesting specific operation
@@ -58,4 +69,82 @@ The following commands are accepted by K210 SPI slave:
 | 6 | `SLAVE_CMD_READ` | Master reads data block from slave buffer.<br>**address** field must be set to the slave buffer address<br>**size** field must be set to the data block size |
 | 7 | `SLAVE_CMD_READ_CSUM` | Master reads data block from slave buffer.<br>**address** field must be set to the slave buffer address<br>**size** field must be set to the data block size<br>2-bytes CRC16 csum is appended to the data block by the slave |
 
+***
 
+## Slave methods
+
+### spislave.setdata(buffer, addr)
+
+Set slave buffer at address `addr` to the content of the buffer object `buffer`<br>
+Writting to the read only area of the slave buffer is allowed.<br>
+
+### spislave.fillbuffer(val)
+
+Fill the whole slave buffer with the byte `val`
+
+### spislave.getdata(addr, len)
+
+Get `len` bytes from slave buffer at address `addr`<br>
+Returns bytearray containing the slave buffer data<br>
+
+### spislave.callback(function)
+
+Set the callback function to be executed on slave events.<br>
+If `function=None`, disables the callback if previously enabled.
+
+
+```python
+import machine
+s=machine.SPI(machine.SPI.SPI_SLAVE, mosi=15, miso=16, sck=10, cs=9, slave_buffer=8192)
+
+buff = b'12345678abcdefghijklmnoprstuvzABCDEFGHIJKLMNOPRSTUVZ'
+s.fillbuffer(ord('@'))
+s.setdata(buff, 0)
+s.getdata(buff, 0)
+
+# Example callback function
+def spicb(res):
+    cmd = res[0]
+    err = res[1]
+    if err == 0:
+        stat = "OK"
+    elif err == 1:
+        stat = "Wrong command"
+    elif err == 2:
+        stat = "Csum error"
+    elif err == 3:
+        stat = "Data csum error"
+    elif err == 4:
+        stat = "Wrong address"
+    elif err == 5:
+        stat = "Wrong length"
+    elif err == 6:
+        stat = "Timeout"
+    else:
+        stat = "Error"
+
+    if cmd == 1:
+        command = "Test"
+    elif cmd == 2:
+        command = "Info"
+    elif cmd == 3:
+        command = "Status"
+    elif cmd == 4:
+        command = "Write"
+    elif cmd == 5:
+        command = "Write (crc)"
+    elif cmd == 6:
+        command = "Read"
+    elif cmd == 7:
+        command = "Read (crc)"
+    else:
+        command = "None"
+
+    print(res)
+    print("SPI command: {}, status: {}".format(command, stat))
+    if cmd > 4 and err == 0:
+        print("    Address={}, length={}".format(res[2], res[3]))
+
+s.callback(spicb)
+
+```
