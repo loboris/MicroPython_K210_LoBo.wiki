@@ -123,7 +123,7 @@ s=machine.SPI(machine.SPI.SPI_SLAVE, mosi=15, miso=16, sck=10, cs=9, slave_buffe
 buff = b'12345678abcdefghijklmnoprstuvzABCDEFGHIJKLMNOPRSTUVZ'
 s.fillbuffer(ord('@'))
 s.setdata(buff, 0)
-s.getdata(buff, 0)
+s.getdata(0, len(buff))
 
 # Example callback function
 slave_commands = (
