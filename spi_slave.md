@@ -126,48 +126,46 @@ s.setdata(buff, 0)
 s.getdata(buff, 0)
 
 # Example callback function
+slave_commands = (
+    "No command",
+    "Test",
+    "Read info",
+    "Status",
+    "Write data",
+    "Write data with csum",
+    "Read data",
+    "Read data with csum",
+    "Unknown"
+)
+slave_error = (
+    "Ok",
+    "Wrong command",
+    "Cmd CSUM error",
+    "Data CRC error",
+    "Wrong address",
+    "Wrong length",
+    "Timeout",
+    "Error",
+    "Fatal Error, SLAVE reset",
+    "Unknown"
+)
+
 def spicb(res):
     cmd = res[0]
     err = res[1]
-    if err == 0:
-        stat = "OK"
-    elif err == 1:
-        stat = "Wrong command"
-    elif err == 2:
-        stat = "Csum error"
-    elif err == 3:
-        stat = "Data csum error"
-    elif err == 4:
-        stat = "Wrong address"
-    elif err == 5:
-        stat = "Wrong length"
-    elif err == 6:
-        stat = "Timeout"
+    if err in range(10):
+        stat = slave_error[err]
     else:
-        stat = "Error"
+        stat = "??"
 
-    if cmd == 1:
-        command = "Test"
-    elif cmd == 2:
-        command = "Info"
-    elif cmd == 3:
-        command = "Status"
-    elif cmd == 4:
-        command = "Write"
-    elif cmd == 5:
-        command = "Write (crc)"
-    elif cmd == 6:
-        command = "Read"
-    elif cmd == 7:
-        command = "Read (crc)"
+    if cmd in range(9):
+        command = slave_commands[cmd]
     else:
-        command = "None"
+        command = "??"
 
-    #print(res)
     print("SPI command: {}, status: {}".format(command, stat))
     if cmd > 4 and err == 0:
         print("    Address={}, length={}".format(res[2], res[3]))
 
 s.callback(spicb)
-
 ```
