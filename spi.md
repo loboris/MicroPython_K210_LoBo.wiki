@@ -8,7 +8,10 @@
 ---
 
 This class includes full support for using K210 **SPI** peripheral in **master** and **slave** mode<br>
-**WS2812** (neopixel) support is also include in this module as it uses the SPI peripheral.<br>
+**WS2812** (neopixel) support is also included in this module as it uses the SPI peripheral.<br><br>
+K210 SPI interface can operate in **4-line** or **3-line** mode.<br>
+**4-line** mode is standard SPI operating mode, `mosi`, `miso`, `sck` anf `cs` are used.<br>
+**3-line** mode does not use `miso` line. Data are sent and received over the same line (`mosi`). In this mode SPI can operate only as half-duplex.
 
 ---
 
@@ -16,24 +19,23 @@ This class includes full support for using K210 **SPI** peripheral in **master**
 
 ## Create the SPI instance object
 
-### `spi = machine.spi(spihost, baudrate, polarity, phase, firstbit, sck, mosi, miso, cs, duplex, bits)`
+### `spi = machine.spi(spihost, args)`
 
 | Argument | Description |
 | - | - |
-| `id` | SPI ID; Default: `machine.SPI.SPI1`; following id's can be used:<br>`machine.SPI.SPI0` hardware SPI  #0<br>`machine.SPI.SPI1` hardware SPI #1<br>`machine.SPI.SPI_SLAVE` hardware SPI **slave**<br>`machine.SPI.WS2812_0` hardware SPI #0 in WS2812 mode<br>`machine.SPI.WS2812_1` hardware SPI #1 in WS2812 mode |
-| `baudrate` | SPI clock speed in Hz; Default: 1000000 |
-| `mode` | defines the SPI operating **mode** (0-3); Default: 0 |
-| `polarity` | SPI polarity; `0` or `1`; Default: 0<br> only used if `mode` is not set |
-| `phase` | SPI phase; `0` or `1`; Default: 0<br>polarity & phase defines the SPI operating **mode** (0-3):<br>`mode = (polarity<<1) + phase`<br> only used if `mode` is not set |
-| `firstbit` | Send MSB or LSB bit first; default: MSB<br>use constants `machine.spi.MSB` or `machine.spi.LSB` |
-| `sck` | SPI SCK pin; Any valid and used K210 pin |
-| `moosi` | SPI MISI pin; Any valid and used K210 pin |
-| `miso` | SPI MISO pin; Any valid and used K210 pin |
-| `cs` | Optional; SPI CS pin; Any valid and used K210 pin<br>If set, CS activation and deactivation is handled by the driver, if not set, SPI select and deselect must be handled by user |
-| `duplex` | Select wether SPI operates in **fullduplex** or **halfduplex** mode<br>In **fullduplex** mode SPI writes and reads data at the same time<br>In **halfduplex** mode SPI writes data first, then reads data<br>Default: `True` |
-| `bits` | Number of bits; Default: 8; range: 4 - 32 |
+| `id` | SPI ID; following id's can be used:<br>`machine.SPI.SPI0` hardware SPI  #0<br>`machine.SPI.SPI1` hardware SPI #1<br>`machine.SPI.SPI_SLAVE` hardware SPI **slave**<br>`machine.SPI.WS2812_0` hardware SPI #0 in WS2812 mode<br>`machine.SPI.WS2812_1` hardware SPI #1 in WS2812 mode<br>Default: `machine.SPI.SPI1` |
+| `mosi` | SPI **MOSI** pin; Any valid and used K210 pin<br>mandatory in all operating modes |
+| `miso` | SPI **MISO** pin; Any valid and used K210 pin<br>not used in WS2812 operating mode<br>mandatory in MASTER operating mode if `duplex`=True<br>optional in MASTER operating mode if `duplex`=False. If not set SPI master operates in 3-line mode<br>optional in SLAVE operating mode. If not set SPI slave operates in 3-line mode |
+| `sck` | SPI **SCK** pin; Any valid and used K210 pin<br>not used in WS2812 operating mode<br>mandatory in MASTER and SLAVE operating modes |
+| `cs` | SPI **CS**; Any valid and used K210 pin<br>not used in WS2812 operating mode<br>mandatory in SLAVE operating mode<br>Optional in MASTER operating mode. If set, CS activation and deactivation is handled by the driver, if not set, SPI select and deselect must be handled by user |
+| `baudrate` | SPI clock speed in Hz; Range: 1000000 ~ 40000000<br>Default: 1000000<br>in WS2812 operating mode fixed at 20000000 Hz<br>not used in SLAVE operating mode |
+| `mode` | defines the SPI operating **mode** (0-3)<br>Default: 0 |
+| `polarity` | SPI polarity; `0` or `1`<br>only used if `mode` is not set<br>Default: 0 |
+| `phase` | SPI phase; `0` or `1`<br>polarity & phase defines the SPI operating **mode** (0-3):<br>`mode = (polarity<<1) + phase`<br>only used if `mode` is not set<br>Default: 0 |
+| `firstbit` | Send MSB or LSB bit first; default: MSB<br>use constants `machine.spi.MSB` or `machine.spi.LSB`<br>Default: `machine.spi.MSB` |
+| `duplex` | Select wether SPI operates in **fullduplex** or **halfduplex** mode<br>In **fullduplex** mode SPI writes and reads data at the same time<br>In **halfduplex** mode SPI writes data first, then reads data. If `miso` is not set, data are read and written over the same pin (`mosi`)<br>Default: `True`<br>not used in SLAVE operating mode, SPI always operates in half-duplex mode |
+| `bits` | Number of bits; range: 4 - 32<br>Default: 8 |
 
-Only `sck`, `mosi` and `miso` are required, all the other arguments are optional and will be set to the default values if not given.<br>
 All arguments, except for `id` are **KW** arguments and must be entered as `arg=value`.<br>
 
 <br>
