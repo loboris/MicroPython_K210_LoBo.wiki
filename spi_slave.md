@@ -100,8 +100,9 @@ If `function=None`, disables the callback if previously enabled.
 import machine
 # This will create 8K slave buffer
 s=machine.SPI(machine.SPI.SPI_SLAVE, mosi=15, miso=16, sck=10, cs=9, slave_buffer=8192)
-# We can use slave buffer allocated on MicroPython heap
-# This, for example creates 512K bytearray which is used as slave buffer
+
+# We can also use slave buffer allocated on MicroPython heap
+# This, for example, creates 512K bytearray which is used as slave buffer
 #sbuffer = bytearray(512*1024)
 #s=machine.SPI(machine.SPI.SPI_SLAVE, mosi=15, miso=16, sck=10, cs=9, slave_buffer=sbuffer)
 
