@@ -92,7 +92,20 @@ Returns bytearray containing the slave buffer data<br>
 ### spislave.callback(function)
 
 Set the callback function to be executed on slave events.<br>
-If `function=None`, disables the callback if previously enabled.
+If `function=None`, disables the callback if previously enabled.<br>
+Callback function receives as argument 4-item tuple:<br>
+`(cmd_code, error_code, address, size)`<br>
+Possible Error codes:<br>
+0 - Ok<br>
+1 - Wrong command<br>
+2 - Cmd CSUM error<br>
+3 - Data CRC error<br>
+4 - Wrong address<br>
+5 - Wrong length<br>
+6 - Timeout<br>
+7 - Error<br>
+8 - Fatal Error, SLAVE reset<br>
+9 - Unknown<br>
 
 <br>
 
