@@ -179,8 +179,8 @@ def spi_getinfo():
 
 ***
 
-**TEST**<br>
-**black** colored boxes are ESP32, **blue** colored K210
+**Test various combinations of spi slave commands**<br>
+**black** colored boxes are ESP32 (spi master), **blue** colored K210 (spi slave)
 
 ```
 # Get slave version, buffer size and read only size
