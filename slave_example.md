@@ -1,6 +1,6 @@
 <br>
 
-> In this example SPI master on **ESP32** is connecte to the **K210 SPI Slave**.<br>
+> In this example SPI master on **ESP32** is connected to the **K210 SPI Slave**.<br>
 > As ESP32 does not support 3-line mode, K210 Slave is configure for 4-line communication.<br>
 > Sipeed Maix-bit development board is used.<br>
 
