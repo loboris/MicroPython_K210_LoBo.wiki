@@ -152,3 +152,31 @@ Returns 5-items tuple: **`(IP, gateway, mask, dns1, dns2)`**<br>
 Reset ESP8266.<br>
 After the reset the wifi interface is started and initialized.
 
+### wifi.atcmd(cmd, timeout=500, response=('OK', 'ERROR'), delay=5, incresp=True)
+
+Execute any AT Command.<br>
+This method provides flexible and feature rich way of executing AT Commands and parsing the result.<br>
+Single or multiple AT commands can be executed and single or multiple responses can be processed.<br>
+<br>
+**Single AT command processing**<br>
+
+| Argument | Description |
+| :---: | :--- |
+| `cmd` | **string** starting with `AT` |
+| `response` | **string** containing expected command response<br>or<br>**tuple** of strings containing the condition on which the waiting for the response will be terminated as successful |
+| `timeout` | timeout in ms for waiting for the response.<br>Default 500 |
+| `incresp` | If set to `False` the terminating condition will not be included in the result.<br>Default: `True` |
+| `delay` | not used |
+
+<br>
+
+**Multiple AT command processing**<br>
+
+| Argument | Description |
+| :---: | :--- |
+| `cmd` | **tuple** containing the AT commands to be executed.<br>Each tuple item must itself be a tuple:<br>**`(command_data, is_data, timeout, response, repeat, incresp)`**<br> |
+| `response` | not used, `response` from command tuple is used |
+| `timeout` | not used, `timeout` from command tuple is used |
+| `incresp` | not_used, `incresp` from command tuple is used |
+| `delay` | delay between commands in ms |
+
