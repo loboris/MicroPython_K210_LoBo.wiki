@@ -34,5 +34,5 @@
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
 
-If you find this project useful, you can contribute by making a donation
+_**If you find this project useful, you can contribute by making a donation**_<br>
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/BLovosevic)
