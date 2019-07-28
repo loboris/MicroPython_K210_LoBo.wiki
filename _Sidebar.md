@@ -33,3 +33,5 @@
 [slave_example]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/slave_example
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
+
+[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/BLovosevic)
