@@ -14,6 +14,7 @@
     * [[Slave mode|spi_slave]]
     * [[Slave example|slave_example]]
   * [[UART|uart]]
+* [[network module|network]]
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -25,6 +26,7 @@
 [thread]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/thread
 [utime]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/utime
 [machine]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/machine
+[network]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/network
 [pye]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pye
 [pin]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pin
 [i2c]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/i2c
