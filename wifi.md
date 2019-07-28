@@ -129,3 +129,26 @@ Allowed range is 2048 ~ 16384<br>
 Default value: 4096<br>
 SSL buffer size affects the SSL operations. Sometimes it may be necessary to increase the buffer size above default.
 
+### wifi.mode([mode])
+
+Set or get current ESP8266 SSL mode.<br>
+0 - CA is disabled, so ESP8266 can verify SSL server<br>
+2 - CA is enabled, so ESP8266 can verify SSL server<br>
+With no arguments returns current ESP8266 SSL mode.<br>
+
+
+### wifi.ifconfig()
+
+Get current wifi interface configuration.<br>
+Returns 5-items tuple: **`(IP, gateway, mask, dns1, dns2)`**<br>
+```python
+>>> wifi.ifconfig()
+('192.168.0.25', '192.168.0.1', '255.255.255.0', '83.139.103.3', '83.139.121.8')
+>>> 
+```
+
+# wifi.reset())
+
+Reset ESP8266.<br>
+After the reset the wifi interface is started and initialized.
+
