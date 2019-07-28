@@ -15,6 +15,7 @@
     * [[Slave example|slave_example]]
   * [[UART|uart]]
 * [[network module|network]]
+    * [[WiFi interface|wifi]]
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -35,6 +36,7 @@
 [slave_example]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/slave_example
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
+[wifi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/wifi
 
 _**If you find this project useful, you can contribute by making a donation**_<br>
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/BLovosevic)
