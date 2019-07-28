@@ -147,7 +147,7 @@ Returns 5-items tuple: **`(IP, gateway, mask, dns1, dns2)`**<br>
 >>> 
 ```
 
-# wifi.reset())
+### wifi.reset())
 
 Reset ESP8266.<br>
 After the reset the wifi interface is started and initialized.
