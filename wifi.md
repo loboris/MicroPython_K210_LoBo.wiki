@@ -174,7 +174,7 @@ Single or multiple AT commands can be executed and single or multiple responses 
 
 | Argument | Description |
 | :---: | :--- |
-| `cmd` | **tuple** containing the AT commands to be executed.<br>Each tuple item must itself be a tuple:<br>**`(command_data, is_data, timeout, response, repeat, incresp)`**<br> |
+| `cmd` | **tuple** containing the AT commands to be executed.<br>Each tuple item must itself be a tuple:<br>**`(command_data, is_data, timeout, response, repeat, incresp)`**<br>`command_data` - at command or data to be send<br>`is_command` set to `True` if `command_data` is data to be send, not the command |
 | `response` | not used, `response` from command tuple is used |
 | `timeout` | not used, `timeout` from command tuple is used |
 | `incresp` | not_used, `incresp` from command tuple is used |
