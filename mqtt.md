@@ -180,53 +180,35 @@ mqtt.config(connected_cb=conncb, disconnected_cb=disconncb, subscribed_cb=subscb
 
 ### Test:
 ```console
+>>> mqtt.start()
+>>> mqtt 'loboris': Connected
+
+>>> mqtt.subscribe('test')
+True
+>>> mqtt 'loboris': Subscribed to topic 'test'
+
+>>> mqtt.publish('test', 'Hi from Micropython')
+True
+>>> mqtt 'loboris': Data arrived from topic: test, Message:
+ Hi from Micropython
+
+>>> mqtt.unsubscribe('test')
+True
+>>> mqtt 'loboris': Un-subscribed from topic 'test'
+
+>>> mqtt.publish('test', 'Another message from Micropython', qos=1)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: argument num/types mismatch
+>>> mqtt.publish('test', 'Another message from Micropython', 1, 1)
+True
+>>> mqtt 'loboris': Published to topic test, type 4
+
+>>> mqtt.subscribe('test')
+True
+>>> mqtt 'loboris': Subscribed to topic 'test'
+mqtt 'loboris': Data arrived from topic: test, Message:
+ Another message from Micropython
+
+>>> 
 ```
-
-<br>
-
-## Example connecting to ThingSpeak
-
-```python
-import network
-
-def datacb(msg):
-    print("[{}] Data arrived from topic: {}, Message:\n".format(msg[0], msg[1]), msg[2])
-
-thing = network.mqtt("thingspeak", "mqtt://mqtt.thingspeak.com", user="anyName", password="ThingSpeakMQTTid", cleansession=True, data_cb=datacb)
-# or secure connection
-#thing = network.mqtt("thingspeak", "mqtts://mqtt.thingspeak.com", user="anyName", password="ThingSpeakMQTTid", cleansession=True, data_cb=datacb)
-
-thingspeakChannelId = "123456"                           # enter Thingspeak Channel ID
-thingspeakChannelWriteApiKey = "ThingspeakWriteAPIKey"   # EDIT - enter Thingspeak Write API Key
-thingspeakFieldNo = 1
-thingSpeakChanelFormat = "json"
-
-pubchan = "channels/{:s}/publish/{:s}".format(thingspeakChannelId, thingspeakChannelWriteApiKey)
-pubfield =  "channels/{:s}/publish/fields/field{}/{:s}".format(thingspeakChannelId, thingspeakFieldNo, thingspeakChannelWriteApiKey)
-subchan = "channels/{:s}/subscribe/{:s}/{:s}".format(thingspeakChannelId, thingSpeakChanelFormat, thingspeakChannelWriteApiKey)
-subfield = "channels/{:s}/subscribe/fields/field{}/{:s}".format(thingspeakChannelId, thingspeakFieldNo, thingspeakChannelWriteApiKey)
-
-thing.start()
-tmo = 0
-while thing.status()[0] != 2:
-    utime.sleep_ms(100)
-    tmo += 1
-    if tmo > 80:
-        print("Not connected")
-        break
-
-# subscribe to channel
-thing.subscribe(subchan)
-
-# subscribe to field
-thing.subscribe(subfield)
-
-# publish to channel
-# Payload can include any of those fields separated b< ';':
-# "field1=value;field2=value;...;field8=value;latitude=value;longitude=value;elevation=value;status=value"
-thing.publish(pubchan, "field1=25.2;status=On line")
-
-# Publish to field
-thing.publish(pubfield, "24.5")
-```
-
