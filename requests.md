@@ -18,5 +18,40 @@
 
 <br>
 
+All http methods returns the result in the form of 3-item tuple: **`(status, header, response)`**.<br>
+**status** http operation result code<br>
+**header** string, http response headers<br>
+**response** bytearray, http response body<br>
+If response to file was requested, **response** will be the string `"Saved to file '<file_name>', size=<file_size>"`.
 
+<br>
+
+### requests.get(url [, file] [,bufsize])
+
+Sends **GET** request to the server.
+
+**url** string containing the server address and optional parameters.<br>
+**file** optional, string containing the file name to which to save the response
+**bufsize** optional, size of the temporary buffer used during transfer; default: 1536<br>
+
+Returns the result tuple.
+
+### requests.head(url)
+
+Sends **HEAD** request to the server.
+
+**url** string containing the server address and optional parameters.<br>
+
+Returns the result tuple. Only the status and header are returned.
+
+### requests.post(url, params [, args])
+
+| Argument | Description |
+| :---: | :--- |
+| `url` | string containing the server address, IP or domain name can be used |
+| `params` | POST request parameters<br>`params` can be **string** (only if `multipart=False` or **dictionary**<br>If `multipart` is `False` and `params` are _distionary_, the parameters will be **url-encoded**<br>Valid dictionary value that can be sent are: **string**, **int**, **float** or **buffer object** |
+| `file` | optional, file name to which to save the response to<br>Default: not used |
+| `multipart` | optional, if set to `True` sends the multipard data request<br>Default: `False`<br>If `multipart` is `False`, data are sent as `"Content-Type: application/x-www-form-urlencoded"`<br>If `multipart` is `True`, data are sent as `"Content-Type: multipart/form-data"` |
+| `base64` | optional, if set to `True` sends the **buffer object** parameter from **multipart** parameters as base64 encoded<br>Default: `False` |
+| `bufsize` | optional, size of the temporary buffer used during transfer<br>Default: 1536 |
 
