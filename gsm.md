@@ -67,9 +67,10 @@ All arguments are **KW** arguments.
 | roaming | optional, default=`False`, enable connection in roaming if set to `True` |
 
 
-### gsm.stop()
+### gsm.stop([wait])
 
-Disconnect from the Internet if connected, stop the GSM task and free the memory used.
+Disconnect from the Internet if connected, stop the GSM task and free the memory used.<br>
+If the optional argument `wait` is `True`, waits until the gsm tack is stopped..
 
 
 ### gsm.status()
@@ -80,28 +81,38 @@ Possible return values:
 * **(98, Not started)** GSM task not started or initializing
 * **(0, Disconnected)** PPPoS started, disconnected from Internet
 * **(1, Connected)** PPPoS started, connected to Internet, network functions can be used
+* **(2, Connecting)** PPPoS started, connecting to Internet, network functions cannot yet be used
 * **(89, Idle)** GSM initialized, PPPoS not started, SMS and AT commands can be used
 
 
-### gsm.ifconfig(])
+### gsm.ifconfig()
 
 Get gsm connection properties.<br>
 Returns the current network configuration as 3-item tuple `(ip_address, net_mask, gateway_ip)`.
 
 
-### gsm.connect()
+### gsm.connect([args])
 
 If in **Idle** state, start PPPoS and connect to the Internet.
 
+Optional arguments:
 
-### gsm.disconnect()
+| Argument | Description |
+| :---: | :--- |
+| `connstr` | Use the specified connection string instead of the dafault one **`"ATDT*99***1#\r\n"`**<br>For exampe, `"AT+CGDATA=\"PPP\",1\r\n"` can be used, or other specific to the GSM module used.|
+| `fullinit` | If `True`, perform a full GSM initialization before connect<br>Default; `False` |
+| `wait` | If `True` wait for the connection to be established<br>Default: `False` |
 
-If in **Connected** state, disconnect from Internet and stop PPPoS.
+
+### gsm.disconnect([wait])
+
+If in **Connected** state, disconnect from Internet and stop PPPoS.<br>
+If the optional argument `wait` is `True`, waits for disconnection.
 
 
 ### gsm.debug(True|False)
 
-Enable or disable low level wifi module communication logging.
+Enable or disable low level gsm module communication logging.
 
 
 ### gsm.sendSMS(gsm_num, msg)
