@@ -16,6 +16,7 @@
   * [[UART|uart]]
 * [[network module|network]]
     * [[WiFi interface|wifi]]
+    * [[GSM interface|gsm]]
     * [[Mqtt|mqtt]]
     * [[Requests|requests]]
 * [[utime module|utime]]
@@ -39,6 +40,7 @@
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
 [wifi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/wifi
+[gsm]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/gsm
 [mqtt]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/mqtt
 [requests]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/requests
 
