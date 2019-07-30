@@ -48,9 +48,11 @@ gsm = network.gsm
 
 ---
 
+<br>
+
 ## Methods
 
----
+<br>
 
 ### gsm.start( args )
 
