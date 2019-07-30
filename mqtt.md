@@ -9,7 +9,10 @@
 
 **mqtt** runs in separate thread (FreeRTOS task).
 
-**Standard mqtt** (TCP, port 1883), **Secured mqtt** (TCP over SSL/TLS, port 8883), **mqtt over WebSockets** and **secured mqtt over WebSockets** are all supported.
+**Standard mqtt** (TCP, port 1883), **Secured mqtt** (TCP over SSL/TLS, port 8883), **mqtt over WebSockets** and **secured mqtt over WebSockets** are all supported.<br>
+
+Can be used with WiFi or GSM interface.<br>
+_**Secured mqtt is supported only with WiFi interface**_
 
 ---
 
@@ -31,7 +34,7 @@ Only the two first arguments are mandatory:
 | Argument | Function |
 | :---: | :--- |
 | **`name`** | string, mqtt identifier, used to identify the mqtt client object, for example in collback functions |
-| **`server`** | string, mqtt server (broker) ip address or domain name prefixed with mqtt protocol identifier<br>**`mqtt://`** non secure mqtt connection<br>**`mqtts://`** secure (SSL) mqtt connection<br>**`ws://`** non secure mqtt connection over Websocket<br>**`wss://`** secure (SSL) mqtt connection over Websocket<br> |
+| **`server`** | string, mqtt server (broker) ip address or domain name prefixed with mqtt protocol identifier<br>**`mqtt://`** non secure mqtt connection<br>**`mqtts://`** secure (SSL) mqtt connection (WiFi only)<br>**`ws://`** non secure mqtt connection over Websocket<br>**`wss://`** secure (SSL) mqtt connection over Websocket (WiFi only)<br> |
 
 Other arguments are **optional**, if entered they must be entered as **kw** arguments (**arg**=**value**):<br>
 
@@ -68,7 +71,7 @@ Other arguments are **optional**, if entered they must be entered as **kw** argu
 
 Reconfigure the mqtt client object.<br>
 All arguments are **optional**, if entered they must be entered as **kw** arguments (**arg**=**value**).<br>
-See the optional arguments table above.<br>
+See the **optional** arguments table above.<br>
 Arguments other than callbacks can only be set if mqtt is not connected.
 <br>
 
@@ -108,7 +111,7 @@ Returns `True` if successfully unsubscribed, `False` if not.
 Publish message to the topic.<br>
 Argument **topic** is string, the topic name; **msg** is string, the topic message.<br>
 Optional argument **qos** sets the publish QoS level. Default is `0`.<br>
-Optional argument **retain** sets the publish `retain' flag, Default is `0`.
+Optional argument **retain** sets the publish `retain` flag, Default is `0`.
 
 Returns `True` if successfully subscribed, `False` if not.
 <br>
@@ -121,14 +124,12 @@ Stop the mqtt client task. Free all used resources.
 ## mqtt.start()
 
 Start the stopped mqtt client task.<br>
-Only **persistent sessions** (`cleansession` = `False`) can be started after `mqtt.stop()`<br>
-
+Only **persistent sessions** (`cleansession` = `False`) can be started after `mqtt.stop()`
 <br>
 
 ## mqtt.free()
 
 Stop the mqtt client task. Free resources and destroy the mqtt object
-
 <br>
 
 ## mqtt.debug(True|False)
