@@ -143,7 +143,8 @@ Optional arguments:
 | `fullinit` | If `True`, perform a full GSM initialization before connect<br>Default; `False` |
 | `wait` | If `True` wait for the connection to be established<br>Default: `False` |
 
-If succesfully connected, **NTP service** will be started.<br>
+If succesfully connected, **NTP service** will be started and system time will be automatically updated.<br>
+If **ntp callback** is set, it will be executed on NTP synchronization.
 
 ```python
 >>> gsm.connect()
@@ -197,14 +198,15 @@ Chech the number of received messages.
 Returns **tuple** of message indexes or `None` if no messages are found.<br>
 Returned indexes can be sorted by message time in ascending (`gsm.SORT_ASC`) or descending (`gsm.SORT_DESC`) order.
 
-All, read or unread messages can be checked (`gsm.SMS_ALL`, `gsm.SMS_READ`, `gsm.SMS_UNREAD`).
+**All**, **read** or **unread** messages can be checked (`gsm.SMS_ALL`, `gsm.SMS_READ`, `gsm.SMS_UNREAD`).
 
 
 ### gsm.readSMS(idx [,delete=False])
 
-Read and return the message at index **idx** or *None* if no message is found at that index.
+Read and return the message at index **idx** or *None* if no message is found at that index.<br>
+`idx` should be one of the indexes obtained by `gsm.smsCheck()`.
 
-If the optional argument **delete** is `True` delete the message after reading.
+If the optional argument `delete` is `True` delete the message after reading.
 
 The message is returned as 7-item tuple:
 
@@ -223,6 +225,14 @@ The message is returned as 7-item tuple:
 
 Delete the message at index **idx**. Returns `True` on success or `False` if no message is found at that index.
 
+```python
+>>> gsm.checkSMS()
+(1, 2, 3, 4, 5, 6, 7, 9)
+>>> gsm.checkSMS(sort=gsm.SORT_DESC)
+(9, 7, 6, 5, 4, 3, 2, 1)
+>>> gsm.readSMS(9)
+(9, 'REC READ', '+38599xxxxxxx', '19/07/30,21:12:56+08', 1564521176, 2, 'Message to K210 MicroPython with GSM')
+```
 
 ### gsm.sms_cb(function [,interval])
 
@@ -237,12 +247,17 @@ Use **gsm.sms_cb(None)** to **unregister** callback function and stop checking f
 ```python
 def smscb(indexes):
     if indexes:
-        msg = gsm.readSMS(indexes[0], True)
+        #read only the last message
+        msg = gsm.readSMS(indexes[len(indexes)-1], True)
         if msg:
-            print("New message from", msg[2])
+            print("New message from {}, sent at {}".format(msg[2], msg[3]))
             print(msg[6])
 
-gsm.sms_cb(smscb, 30)
+>>> gsm.sms_cb(smscb, 30)
+```
+```console
+New message from +385992382166, sent at 19/07/30,22:01:25+08
+Hi K210 MicroPython with GSM
 ```
 
 ### gsm.ntp_cb(function])
@@ -253,6 +268,7 @@ Register the **callback function** which will be executed when time is synchroni
 import network, time
 
 def ntp_cb(res):
+    # res is the Unix time (seconds from epoch)
     print("Time synchronized: {}".format(res))
     print(time.strftime("%c"))
 
