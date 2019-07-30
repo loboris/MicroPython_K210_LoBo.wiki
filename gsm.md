@@ -22,9 +22,9 @@ This module includes full support for using various GSM/GPRS modules connected v
 
 > **GSM modules usualy have IO interface pins working in 2.8 or 1.8 V range.<br>When connecting to K210 3.3V pin, level shifters must be used**
 
-If the GSM module has 2.8V interface pins (like **SIM800**), the module **output** (Tx) can be connected directly to K210 **input** (Rx).<br>
-GSM module **input** (Rx) can be connected to the K210 **output** (Tx) via **schottky diode** in a way that diode cathode is facing K210 pin.<br>
-GSM module Rx pin must have pull-up resistor to 2.8V (SIM800 has this resistor integrated).
+If the GSM module has **2.8V** interface pins (like **SIM800**), the module can be connected without level shifters:
+* GSM module **output** (Tx) can be connected directly to K210 **input** (Rx).
+* GSM module **input** (Rx) can be connected to the K210 **output** (Tx) via **schottky diode** in a way that diode cathode is facing K210 pin. GSM module's Rx pin must have pull-up resistor (~10K)  to 2.8V (SIM800 has this resistor integrated).
 
 **Some GSM modules have ON/OFF pin**. If used, it must be handled outside of this module (use `machine.Pin`).
 
@@ -59,9 +59,9 @@ All arguments are **KW** arguments.
 | cts | optional, not used |
 | user | optional, user name if required by the provider<br>Default: `""` |
 | password | optional, password if required by the provider<br>Default `""` |
-| connect | optional, default=`False`<br>If set to `True` connects to the Internet after GSM initialization |
-| wait | optional, default=`False`, wait for operation to finish if set to True. If False, return immediately, connection status can be checked with *gsm.status()* |
-| roaming | optional, default=`False`, enable connection in roaming if set to `True` |
+| connect | optional, if set to `True` connects to the Internet after GSM initialization<br>Default: `False` |
+| wait | optional, wait for operation to finish if set to `True`.<br>If `False`, return immediately, connection status can be checked with `gsm.status()`<br> Default: `False` |
+| roaming | optional, enable connection in roaming if set to `True`<br>Default: `False` |
 
 ```python
 >>> gsm.debug(True)
@@ -106,7 +106,7 @@ M (10804796) [GSM_PPPOS]: PPPoS IDLE mode
 ### gsm.stop([wait])
 
 Disconnect from the Internet if connected, stop the GSM task and free the memory used.<br>
-If the optional argument `wait` is `True`, waits until the gsm tack is stopped..
+If the optional argument `wait` is `True`, waits until the gsm task is stopped..
 
 
 ### gsm.status()
@@ -186,7 +186,7 @@ Enable or disable low level gsm module communication logging.
 ### gsm.sendSMS(gsm_num, msg)
 
 Send SMS message **msg** to the gsm number **gsm_num**.<br>
-The number has to be in the international format *<counry_code><number>*
+The number has to be in the international format `+<counry_code><number>`
 
 Returns `True` if message successfully sent, `False` if not.
 
@@ -196,19 +196,18 @@ Returns `True` if message successfully sent, `False` if not.
 Chech the number of received messages.
 
 Returns **tuple** of message indexes or `None` if no messages are found.<br>
-Returned indexes can be sorted by message time in ascending (`gsm.SORT_ASC`) or descending (`gsm.SORT_DESC`) order.
-
-**All**, **read** or **unread** messages can be checked (`gsm.SMS_ALL`, `gsm.SMS_READ`, `gsm.SMS_UNREAD`).
+If the optional argument `sort` is provided, returned indexes can be sorted by message time in ascending (`gsm.SORT_ASC`) or descending (`gsm.SORT_DESC`) order.<br>
+if the optional argument `status` is provided, the returned indexes can be filtered by message status (`gsm.SMS_ALL`, `gsm.SMS_READ`, `gsm.SMS_UNREAD`).
 
 
 ### gsm.readSMS(idx [,delete=False])
 
-Read and return the message at index **idx** or *None* if no message is found at that index.<br>
+Read and return the message at index **idx** or `None` if no message is found at that index.<br>
 `idx` should be one of the indexes obtained by `gsm.smsCheck()`.
 
 If the optional argument `delete` is `True` delete the message after reading.
 
-The message is returned as 7-item tuple:
+The message is returned as 7-item **tuple**:
 
 | Position | Content | Note |
 | - | - | - |
@@ -223,7 +222,7 @@ The message is returned as 7-item tuple:
 
 ### gsm.deleteSMS(idx)
 
-Delete the message at index **idx**. Returns `True` on success or `False` if no message is found at that index.
+Delete the message at index **`idx`**. Returns `True` on success or `False` if no message is found at that index.
 
 ```python
 >>> gsm.checkSMS()
@@ -238,11 +237,12 @@ Delete the message at index **idx**. Returns `True` on success or `False` if no 
 
 Register the **callback function** which will be executed on new message arrival.
 
-Message check interval can be set by optional **interval** argiment to 5 ~ 86400 seconds. Default check interval is 60 seconds.
+Message check interval can be set by optional **`interval`** argument to 5 ~ 86400 seconds.<br>
+Default check interval is 60 seconds.
 
 The argument returned to the callback function is tuple of **unread** message indexes sorted in descending order.
 
-Use **gsm.sms_cb(None)** to **unregister** callback function and stop checking for new messages.
+Use **`gsm.sms_cb(None)`** to **unregister** callback function and stop checking for new messages.
 
 ```python
 def smscb(indexes):
@@ -256,7 +256,7 @@ def smscb(indexes):
 >>> gsm.sms_cb(smscb, 30)
 ```
 ```console
-New message from +385992382166, sent at 19/07/30,22:01:25+08
+New message from +38599xxxxxxx, sent at 19/07/30,22:01:25+08
 Hi K210 MicroPython with GSM
 ```
 
