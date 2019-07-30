@@ -16,28 +16,25 @@ This module includes full support for using various GSM/GPRS modules connected v
 | TX | Rx | GSM module Rx pin (input) |
 | RX | Tx | GSM module Tx pin (output) |
 | GND | GND  | Power supply ground |
-| ... | Vcc  | GSM module power supply, usualy 3.4~4.2 V (LiPo battery) |
+| ... | Vcc  | GSM module power supply, usualy 3.4~4.2 V (LiPo battery)<br>Do not connect to the K210 board's 5V, unless the GSM module has its own woltage regulator. |
 
-*No flow control is used*. 
+*No flow control is used at the moment*. 
 
 > **GSM modules usualy have IO interface pins working in 2.8 or 1.8 V range.<br>When connecting to K210 3.3V pin, level shifters must be used**
 
-If the GSM module has 2.8V interface pins (like **SIM800**), the module **output** (Tx) can be connected directly to K210 **input** (Rx).
+If the GSM module has 2.8V interface pins (like **SIM800**), the module **output** (Tx) can be connected directly to K210 **input** (Rx).<br>
+GSM module **input** (Rx) can be connected to the K210 **output** (Tx) via **schottky diode** in a way that diode cathode is facing K210 pin.<br>
+GSM module Rx pin must have pull-up resistor to 2.8V (SIM800 has this resistor integrated).
 
-GSM module **input** (Rx) can be connected to the K210 **output** (Tx) via schottky diode in a way that diode cathode is facing K210 pin.<br
-GSM module pin must have pull-up resistor to 2.8V (SIM800 has this resistor integrated).
-
-**Some GSM modules have ON/OFF pin**. If used, it must be handled outside of this module.
+**Some GSM modules have ON/OFF pin**. If used, it must be handled outside of this module (use `machine.Pin`).
 
 ---
 
-All GSM operations are controlled by the FreeRTOS task.
+_**All GSM operations are controlled by the FreeRTOS task.**_
 
-After initialization, the GSM can be in two different states:
-
-**online** - connected to the Internet, all network functions works the same way as with Internet connection via WiFi.
-
-**offline** - disconnected from the Internet, SMS functions can be executed as well as any of the GSM **AT commands**
+After initialization, the GSM can be in two different states:<br>
+* **online** - connected to the Internet, all network functions works the same way as with Internet connection via WiFi.
+* **offline** - disconnected from the Internet, SMS functions can be executed as well as any of the GSM **AT commands**
 
 ---
 
@@ -45,7 +42,7 @@ After initialization, the GSM can be in two different states:
 
 ---
 
-### gsm.start( tx=pinnum, rx=pinnum, apn="provider_apn" [rts=-1, cts=-1, user="", password="", connect=False, wait=False, roaming=False] )
+### gsm.start( args )
 
 Start the GSM task, initialize GSM, optionaly start PPPoS and connect to the Internet.
 
@@ -57,15 +54,54 @@ All arguments are **KW** arguments.
 | - | - |
 | tx | UART Tx output on K210, connected to the GSM Rx input |
 | rx | UART Rx input on K210, connected to the GSM Tx output |
-| apn | Your Internet provider APN |
-| rts | optional, default: not used |
-| cts | optional, default: not used |
-| user | optional, default="", user name if required by the provider |
-| password | optional, default="", password if required by the provider |
-| connect | optional, default=`False`, connect to the Internet after GSM initialization if set to True |
+| apn | Your Internet provider's **APN** |
+| rts | optional, not used |
+| cts | optional, not used |
+| user | optional, user name if required by the provider<br>Default: `""` |
+| password | optional, password if required by the provider<br>Default `""` |
+| connect | optional, default=`False`<br>If set to `True` connects to the Internet after GSM initialization |
 | wait | optional, default=`False`, wait for operation to finish if set to True. If False, return immediately, connection status can be checked with *gsm.status()* |
 | roaming | optional, default=`False`, enable connection in roaming if set to `True` |
 
+```python
+>>> gsm.debug(True)
+>>> gsm.start(tx=20, rx=21, apn="internet.ht.hr", wait=True)
+```
+```console
+M (3377046) [GSM_PPPOS]: Initialize UART
+M (3380698) [GSM_PPPOS]: UART #0, initialize uart hardware
+D (3386699) [PINS]: Set pin 21 to function 64
+D (3391116) [PINS]: Set pin 20 to function 65
+M (3495395) [GSM_PPPOS]: UART #0 initialized: tx=20, rx=21, bdr=115205
+M (3521411) [GSM_PPPOS]: GSM TASK STARTED
+M (3624475) [ATCMD]: Check and set device baudrate
+M (3642494) [ATCMD]: Device communicating at 115200 bd
+M (3647359) [GSM_PPPOS]: Set APN
+M (3651098) [GSM_PPPOS]: Wait for no data from GSM module
+M (3756561) [GSM_PPPOS]: GSM initialization start
+M (4270881) [ATCMD]: AT COMMAND: [AT\r\n] Expecting: [\r\nOK\r\n]
+M (4278886) [ATCMD]: AT RESPONSE: match condition 1 at position 0 (2 ms, 0 byte(s), buf_start=0)
+M (4296893) [ATCMD]: AT COMMAND: [ATZ\r\nATE0\r\n] Expecting: [\r\nOK\r\n]
+M (4307900) [ATCMD]: AT RESPONSE: match condition 1 at position 0 (3 ms, 0 byte(s), buf_start=0)
+M (4325906) [ATCMD]: AT COMMAND: [ATE0\r\n] Expecting: [\r\nOK\r\n]
+M (4335913) [ATCMD]: AT RESPONSE: match condition 1 at position 5 (3 ms, 0 byte(s), buf_start=0)
+M (4353919) [ATCMD]: AT COMMAND: [AT+CFUN=1\r\n] Expecting: [\r\nOK\r\n]
+M (4362924) [ATCMD]: AT RESPONSE: match condition 1 at position 0 (1 ms, 0 byte(s), buf_start=0)
+M (5581680) [ATCMD]: AT COMMAND: [AT+CMGF=1\r\n] Expecting: [\r\nOK\r\n]
+M (5592685) [ATCMD]: AT RESPONSE: match condition 1 at position 0 (4 ms, 0 byte(s), buf_start=0)
+M (5610693) [ATCMD]: AT COMMAND: [AT+CPIN?\r\n] Expecting: [CPIN: READY]
+M (8683371) [ATCMD]: AT RESPONSE: match condition 1 at position 9 (3066 ms, 0 byte(s), buf_start=0)
+M (8701379) [ATCMD]: AT COMMAND: [AT+CREG?\r\n] Expecting: [CREG: 0,1]
+M (8712386) [ATCMD]: AT RESPONSE: match condition 1 at position 3 (4 ms, 0 byte(s), buf_start=0)
+M (10731635) [ATCMD]: AT COMMAND: [AT+CNMI=0,0,0,0,0\r\n] Expecting: [\r\nOK\r\n]
+M (10743641) [ATCMD]: AT RESPONSE: match condition 1 at position 0 (3 ms, 0 byte(s), buf_start=0)
+M (10761650) [ATCMD]: AT COMMAND: [AT+CGDCONT=1,"IP","internet.ht.hr"\r\n] Expecting: [\r\nOK\r\n]
+M (10780660) [ATCMD]: AT RESPONSE: match condition 1 at position 0 (7 ms, 0 byte(s), buf_start=0)
+M (10789276) [GSM_PPPOS]: PPPoS control block created
+M (10794816) [GSM_PPPOS]: GSM initialized and ready.
+M (10800282) [GSM_PPPOS]: PPPoS IDLE mode
+M (10804796) [GSM_PPPOS]: PPPoS IDLE mode
+```
 
 ### gsm.stop([wait])
 
@@ -78,18 +114,22 @@ If the optional argument `wait` is `True`, waits until the gsm tack is stopped..
 Return the current GSM status as tuple of numeric and string values.<br>
 Possible return values:
 
-* **(98, Not started)** GSM task not started or initializing
-* **(0, Disconnected)** PPPoS started, disconnected from Internet
-* **(1, Connected)** PPPoS started, connected to Internet, network functions can be used
-* **(2, Connecting)** PPPoS started, connecting to Internet, network functions cannot yet be used
-* **(89, Idle)** GSM initialized, PPPoS not started, SMS and AT commands can be used
+* **`(98, Not started)`** GSM task not started or initializing
+* **`(0, Disconnected)`** PPPoS started, disconnected from Internet
+* **`(1, Connected)`** PPPoS started, connected to Internet, network functions can be used
+* **`(2, Connecting)`** PPPoS started, connecting to Internet, network functions cannot yet be used
+* **`(89, Idle)`** GSM initialized, PPPoS not started, SMS and AT commands can be used
 
 
 ### gsm.ifconfig()
 
 Get gsm connection properties.<br>
 Returns the current network configuration as 3-item tuple `(ip_address, net_mask, gateway_ip)`.
-
+```python
+gsm.ifconfig()
+('10.198.36.232', '255.255.255.255', '10.64.64.64')
+>>> 
+```
 
 ### gsm.connect([args])
 
@@ -103,6 +143,33 @@ Optional arguments:
 | `fullinit` | If `True`, perform a full GSM initialization before connect<br>Default; `False` |
 | `wait` | If `True` wait for the connection to be established<br>Default: `False` |
 
+If succesfully connected, **NTP service** will be started.<br>
+
+```python
+>>> gsm.connect()
+True
+>>> 
+```
+```console
+M (152905929) [GSM_PPPOS]: Connect requested.
+M (152910015) [GSM_PPPOS]: GSM initialization start
+M (153425260) [ATCMD]: AT COMMAND: [AT+CGDCONT=1,"IP","internet.ht.hr"\r\n] Expecting: [\r\nOK\r\n]
+M (153444270) [ATCMD]: AT RESPONSE: match condition 1 at position 0 (7 ms, 0 byte(s), buf_start=0)
+M (153462276) [ATCMD]: AT COMMAND: [ATDT*99***1#\r\n] Expecting: [CONNECT]
+M (153473282) [ATCMD]: AT RESPONSE: match condition 1 at position 2 (3 ms, 0 byte(s), buf_start=0)
+M (154481907) [GSM_PPPOS]: GSM initialized, waiting for connection...
+M (154488074) [GSM_PPPOS]: Using uart semaphore (1)
+M (154493457) [GSM_PPPOS]: Configure PPPoS
+M (154801111) [GSM_PPPOS]: PPPoS loop
+M (157819493) [GSM_PPPOS]: status_cb: Code 0
+M (157823491) [GSM_PPPOS]: status_cb: Error=None, Connected
+M (157829570) [GSM_PPPOS]: status_cb: Connected
+M (157834602) [GSM_PPPOS]:    ipaddr    = 10.185.104.227
+M (157840418) [GSM_PPPOS]:    gateway   = 10.64.64.64
+M (157845973) [GSM_PPPOS]:    netmask   = 255.255.255.255
+M (157851885) [GSM_PPPOS]: NTP service started
+M (316104124) [NTP]: Time synchronized from NTP (1564495226)
+```
 
 ### gsm.disconnect([wait])
 
@@ -178,7 +245,33 @@ def smscb(indexes):
 gsm.sms_cb(smscb, 30)
 ```
 
+### gsm.ntp_cb(function])
 
+Register the **callback function** which will be executed when time is synchronized from NTP server.
+
+```python
+import network, time
+
+def ntp_cb(res):
+    print("Time synchronized: {}".format(res))
+    print(time.strftime("%c"))
+
+>>> gsm = network.gsm
+>>> gsm.start(tx=20, rx=21, apn="internet.ht.hr", wait=True)
+True
+>>> gsm.status()
+(89, 'Idle')
+>>> gsm.ntp_cb(ntp_cb)
+True
+>>> gsm.connect(wait=True)
+True
+>>> Time synchronized: 1564499514
+Tue Jul 30 15:11:54 2019
+
+>>> gsm.status()
+(1, 'Connected')
+>>> 
+```
 ### wifi.atcmd(cmd, timeout=500, response=('OK', 'ERROR'), delay=5, incresp=True)
 
 Execute any AT Command.<br>
