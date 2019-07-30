@@ -17,6 +17,7 @@
 * [[network module|network]]
     * [[WiFi interface|wifi]]
     * [[Mqtt|mqtt]]
+    * [[Requests|requests]]
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -39,6 +40,7 @@
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
 [wifi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/wifi
 [mqtt]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/mqtt
+[requests]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/requests
 
 _**If you find this project useful, you can contribute by making a donation**_<br>
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/BLovosevic)
