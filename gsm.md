@@ -13,8 +13,8 @@ This module includes full support for using various GSM/GPRS modules connected v
 
 | K210 pin | GSM module | Notes |
 | :---: | :---: | :--- |
-| TX | Rx | GSM module Tx pin |
-| RX | Tx | GSM module Rx pin |
+| TX | Rx | GSM module Rx pin (input) |
+| RX | Tx | GSM module Tx pin (output) |
 | GND | GND  | Power supply ground |
 | ... | Vcc  | GSM module power supply, usualy 3.4~4.2 V (LiPo battery) |
 
