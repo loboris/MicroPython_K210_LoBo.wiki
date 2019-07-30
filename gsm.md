@@ -36,6 +36,16 @@ After initialization, the GSM can be in two different states:<br>
 * **online** - connected to the Internet, all network functions works the same way as with Internet connection via WiFi.
 * **offline** - disconnected from the Internet, SMS functions can be executed as well as any of the GSM **AT commands**
 
+To use this class it must first be imported.<br>
+```python
+from network import gsm
+```
+or
+```python
+import network
+gsm = network.gsm
+```
+
 ---
 
 ## Methods
