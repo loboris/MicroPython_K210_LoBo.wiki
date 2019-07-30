@@ -10,7 +10,7 @@
 Slave mode allows other SPI **masters** to acces the K210 slave buffer memory.
 
 Slave buffer can be configured as memory area of 512B ~ 1MB, with optional **read only** area at the end of the buffer.<br>
-Master can **read from** or **write to** slave buffer (except to the read only area.<br>
+Master can **read from** or **write to** slave buffer (except to the read only area).<br>
 
 _**Maximal supported SPI clock (from master) is 24 MHz**_
 
