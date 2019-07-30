@@ -49,9 +49,57 @@ Returns the result tuple. Only the status and header are returned.
 | Argument | Description |
 | :---: | :--- |
 | `url` | string containing the server address, IP or domain name can be used |
-| `params` | POST request parameters<br>`params` can be **string** (only if `multipart=False` or **dictionary**<br>If `multipart` is `False` and `params` are _distionary_, the parameters will be **url-encoded**<br>Valid dictionary value that can be sent are: **string**, **int**, **float** or **buffer object** |
+| `params` | POST request parameters<br>`params` can be **string** (only if `multipart=False` or **dictionary**<br>If `multipart` is `False` and `params` are _dictionary_, the parameters will be **url-encoded**<br>Valid dictionary value that can be sent are: **string**, **int**, **float** or **buffer object**<br>If a **string** dictionary parameter is an existing file name, the file will be sent |
 | `file` | optional, file name to which to save the response to<br>Default: not used |
 | `multipart` | optional, if set to `True` sends the multipard data request<br>Default: `False`<br>If `multipart` is `False`, data are sent as `"Content-Type: application/x-www-form-urlencoded"`<br>If `multipart` is `True`, data are sent as `"Content-Type: multipart/form-data"` |
 | `base64` | optional, if set to `True` sends the **buffer object** parameter from **multipart** parameters as base64 encoded<br>Default: `False` |
 | `bufsize` | optional, size of the temporary buffer used during transfer<br>Default: 1536 |
+
+### requests.put(url, data)
+
+Sends **PUT** request to the server.
+
+**url** string containing the server address.<br>
+**data** string to be sent to the server
+
+Returns the result tuple.
+
+### requests.pachh(url, data)
+
+Sends **PATCH** request to the server.
+
+**url** string containing the server address.<br>
+**data** string to be sent to the server
+
+Returns the result tuple.
+
+### requests.delete(url, data)
+
+Sends **DELETE** request to the server.
+
+**url** string containing the server address.<br>
+**data** string to be sent to the server
+
+Returns the result tuple.
+
+<br>
+
+### requests.certificate(cert)
+
+Load servers' Certificate from file `cert` if needed for `https` operations.
+
+
+### requests.debug(True|False)
+
+Enable or disable printing requests log messages.<br>
+The desired log level must also be set with machine.loglevel().
+
+
+### requests.bodybuffer([size])
+
+Get (if no argument provided) or set the size of the response buffer.<br>
+Range: 4096 ~ 524288<br>
+Default: 64 KB<br>
+The response buffer is used when the http response is not received into file.
+
 
