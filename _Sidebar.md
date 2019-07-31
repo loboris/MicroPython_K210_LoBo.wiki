@@ -14,7 +14,7 @@
     * [[Slave mode|spi_slave]]
     * [[Slave example|slave_example]]
   * [[UART|uart]]
-* [[network module|network]]
+* [[Network support|network]]
     * [[WiFi interface|wifi]]
     * [[GSM interface|gsm]]
     * [[Mqtt|mqtt]]
