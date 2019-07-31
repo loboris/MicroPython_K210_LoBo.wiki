@@ -6,6 +6,7 @@
 #### Building
 * [[How to|build]]
 #### Downloads
+* [[Pre-buit firmwares|firmware]]
 #### Modules
 * [[machine module|machine]]
   * [[Pin|pin]]
@@ -46,6 +47,7 @@
 [mqtt]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/mqtt
 [requests]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/requests
 [socket]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/socket
+[firmware]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/firmware
 
 _**If you find this project useful, you can contribute by making a donation**_<br>
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/BLovosevic)
