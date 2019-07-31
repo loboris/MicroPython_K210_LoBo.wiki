@@ -27,6 +27,7 @@
 #### Running two MicroPython instances
 #### Frozen Modules
 * [[pye - Python editor|pye]]
+#### Documents and links
 ***
 [home]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/Home
 [display]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/display
