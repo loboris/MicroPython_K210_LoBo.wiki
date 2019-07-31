@@ -176,7 +176,7 @@ mqtt.config(connected_cb=conncb, disconnected_cb=disconncb, subscribed_cb=subscb
 # mqtts = network.mqtt("eclipse", "mqtts//iot.eclipse.org", cleansession=True, connected_cb=conncb, disconnected_cb=disconncb, subscribed_cb=subscb, published_cb=pubcb, data_cb=datacb)
 # wsmqtt = network.mqtt("eclipse", "ws://iot.eclipse.org:80/ws", cleansession=True, data_cb=datacb)
 
-# Wait until status is: (1, 'Connected')
+# Wait until status is: (2, 'Connected')
 ```
 
 ### Test:
