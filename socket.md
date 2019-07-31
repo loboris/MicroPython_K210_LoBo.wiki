@@ -17,7 +17,7 @@ When working with **WiFi** interface, the socket uses **receive buffer** to cach
 This buffer is by default dinamically allocated (from FreeRTOS heap) and grows as needed (limited by the available memory).<br>
 In some use cases, it may be more convinient to have a pre-allocated receive buffer.<br>
 This can be accompliched by giving the `bufsize` argument - the size of the buffer.<br>
-If given, the static receive bufer or requested size will be created on the MicroPython heap.
+If given, the static receive bufer of requested size will be created on the MicroPython heap.
 
 **`cb`** argument enables defining a socket **callback** function which wil be executed when new data is received for the socket (for client socket) or new client connected (for listening socket).<br>
 If defined, the socket callback function receives the 3-item **tuple** as argument: **`(sock_obj, type, par)`**<br>
@@ -58,7 +58,7 @@ For WiFi interface this method is not used.<br>
 
 ### socket.fileno()
 
-Returns sockef file descriptor.<br>
+Returns socket's file descriptor.<br>
 
 
 ### socket.peer_closed()
