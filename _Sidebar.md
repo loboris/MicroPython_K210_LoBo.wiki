@@ -19,6 +19,7 @@
     * [[GSM interface|gsm]]
     * [[Mqtt|mqtt]]
     * [[Requests|requests]]
+    * [[socket module|socket]]
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
@@ -43,6 +44,7 @@
 [gsm]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/gsm
 [mqtt]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/mqtt
 [requests]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/requests
+[socket]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/socket
 
 _**If you find this project useful, you can contribute by making a donation**_<br>
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/BLovosevic)
