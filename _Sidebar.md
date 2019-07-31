@@ -32,6 +32,8 @@
 * [Maix-Bit schematic](https://github.com/loboris/MicroPython_K210_LoBo/wiki/files/Maix-Bit_schematic.pdf)
 * [Maix-Go schematic](https://github.com/loboris/MicroPython_K210_LoBo/wiki/files/Maix-Go_schematic.pdf)
 * [Kendryte K210 datasheet](https://github.com/loboris/MicroPython_K210_LoBo/wiki/files/Kendryte_K210_datasheet.pdf)
+* [RISC-V ISA Design](https://github.com/loboris/MicroPython_K210_LoBo/wiki/files/Design_of_the_RISC-V_IS_Arch.pdf)
+* [RISC-V ISA Manual](https://github.com/loboris/MicroPython_K210_LoBo/wiki/files/RISC-V_IS_Manual-v2.2.pdf)
 * [Forum](https://loboris.eu/forum/forumdisplay.php?fid=17)
 * [MicroPython documentation](https://docs.micropython.org/en/latest/index.html)
 ***
