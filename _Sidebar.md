@@ -23,6 +23,7 @@
 * [[utime module|utime]]
 * [[Display module|display]]
 * [[Thread support|thread]]
+#### Running two MicroPython instances
 #### Frozen Modules
 * [[pye - Python editor|pye]]
 ***
