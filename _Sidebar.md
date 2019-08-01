@@ -15,6 +15,7 @@
     * [[Slave mode|spi_slave]]
     * [[Slave example|slave_example]]
   * [[UART|uart]]
+  * [[Timer|timer]]
 * [[Network support|network]]
     * [[WiFi interface|wifi]]
     * [[GSM interface|gsm]]
@@ -50,6 +51,7 @@
 [spi_slave]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/spi_slave
 [slave_example]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/slave_example
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
+[timer]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/timer
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
 [wifi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/wifi
 [gsm]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/gsm
