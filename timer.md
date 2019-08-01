@@ -6,7 +6,7 @@
 
 This class includes support for using K210 **hardware timer** peripheral<br>
 
-> K210 system has three TIMER modules with the following characteristics:
+> K210 system has three TIMER modules, each with 4 channels, with the following characteristics:
 > * 32-bit counter width
 > * Configurable as up or down counter
 > * Independent clocks
@@ -17,6 +17,8 @@ This class includes support for using K210 **hardware timer** peripheral<br>
 > * Output PWM mode , 0 % -100% duty cycle
 
 ***
+
+<br>
 
 ## Features
 
