@@ -34,6 +34,10 @@ Several timer operational modes are available:
 * In CHRONO mode timers uses **1 MHz** clock as timer base frequency to achieve **1 &#181;s** resolution.
 * In other modes timers uses hw timer clock as timer base frequency, resulution of **1 &#181;s** is available.
 * Each timer keeps track of number of timer events and number of executed callbacks
+<br>
+
+> **PWM** and **Timer** clases uses the same K210 timers.<br>
+> If some channel is used for **Timer** it cannot be used for **PWM** and vice versa.
 
 _**Warning:**_<br>
 > Due to MicroPython callback latency, some callbacks **may not be executed** if the timer period is very short.<br>
