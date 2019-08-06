@@ -87,25 +87,28 @@ For 'normal' pwm, pin state will be `low`, for inverted pwm `high`.
 ### pwm.resume()
 ### pwm.start()
 
-Resume (start) the PWM , pwm output will be present on pwm pin.<br>
+Resume (start) the PWM , pwm output will be present on pwm pin.
 <br><br>
 
 ### pwm.start_group()
 
 Start all pwm in the same group at once.<br>
-All pwm outputs will have the same phase.
+All pwm outputs will have the same phase.<br>
+Returns the bitmask of started channels or `0` if failed.
 <br><br>
 
 ### pwm.stop_group()
 
 Stop all pwm in the same group at once.<br>
+Returns the bitmask of started channels or `0` if failed.
 <br><br>
 
 ### pwm.sync_group(delay)
 
-Start all pwm in the same group, each delayed by `delay`.<br>
+Start all pwm in the same group, each delayed by `delay` argument value.<br>
 Each next channel in the group will be delayed by **`1/pwm_frequency` * `delay`**<br>
-`delay` range: `0.01` ~ `0.99`.
+Returns the bitmask of started channels or `0` if failed.<br>
+`delay` - range: `0.01` ~ `0.99`.
 <br><br>
 
 ### machine.PWM.list()
