@@ -7,21 +7,29 @@
 ### Features
 
 * up to **12** pwm channels can be used
-* pwm output on any K210 pin
-* pwm output pin can be inverted
-* each pwm cnannel can have its own frequency and duty cacle
-* K210 timer peripheral is used (in pwm mode)
-* 12 pwm channels are divided into 3 groups of 4 channels, each group using separate hw timer
-* all timers in the same group can be started synchronously (all have the same phase)
-* timer in the same group can be started with some phase shift
+* pwm output **on any** K210 **pin**
+* pwm output pin can be **inverted**
+* each pwm cnannel can have its own **frequency** and **duty cycle**
+* pwm frequency range **0.25 Hz ~ 100 MHz**
+* K210 **timer** peripheral is used (in pwm mode)
+* 12 pwm channels are divided into **3 groups** of **4 channels**, each group using separate hw timer
+* all timers in the same group can be **started synchronously** (all have the same phase)
+* timer in the same group can be started with some **phase shift**
+<br>
+
+> **PWM** and **Timer** clases uses the same K210 timers.<br>
+> If some channel is used for **Timer** it cannot be used for **PWM** and vice versa.
 
 ***
+
+<br>
 
 ## Create the pwm instance object
 
 ### pwm = machine.PWM(channel)
 
-Creates pwm object and reserves the pwm channel
+Creates pwm object and reserves the pwm channel.<br>
+PWM must be started with `pwm.init()` or `pwm.start()`<br>
 `channel` pwm channel number<br>
 Range: `0 ~ 12`<br>
 
@@ -37,7 +45,7 @@ Range: `0 ~ 12`<br>
 | `invert` | *optional*; invert the pin output.<br>Default: `False`<br>Can be used to create pwm outputs with inverted phase |
 | `freq` | *optional*; pwm frequeny in Hz<br>Default `1000`<br>Range: 0.25 Hz ~ 100 MHz |
 | `duty` | *optional*; pwm duty cycle<br>Default: `0.5`<br>Range: `0.0` ~ `1.0` |
-| `start` | *optional*; start the timer immediately<br>Default: `False` |
+| `start` | *optional*; start the PWM immediately<br>Default: `False` |
 
 All arguments must be given as kw arguments (`arg=value`).
 <br><br>
@@ -67,14 +75,14 @@ Returns the tuple of acctual duty and maximal duty step (dependant on pwm freque
 ### pwm.pause()
 ### pwm.stop()
 
-Pause the pwm timer, no pwm output will be present on pwm pin.<br>
+Pause (stop) the PWM, no pwm output will be present on pwm pin.<br>
 For 'normal' pwm, pin state will be `low`, for inverted pwm `high`.
 <br><br>
 
 ### pwm.resume()
 ### pwm.start()
 
-Resume the pwm , pwm output will be present on pwm pin.<br>
+Resume (start) the PWM , pwm output will be present on pwm pin.<br>
 <br><br>
 
 ### pwm.start_group()
