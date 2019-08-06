@@ -20,6 +20,11 @@
 > **PWM** and **Timer** clases uses the same K210 timers.<br>
 > If some channel is used for **Timer** it cannot be used for **PWM** and vice versa.
 
+_**Note:**_<br>
+For high PWM frequencies (>1 MHz) the acctual pwm frequency may be different than requested.<br>
+Duty cycle resolution (duty increment step) can also be small.<br>
+Both are reported by printing the PWM instance or as a result of `pwm.freq()` and `pwm.duty()` functions.
+
 ***
 
 <br>
@@ -106,7 +111,31 @@ Each next channel in the group will be delayed by **`1/pwm_frequency` * `delay`*
 ## machine.PWM.list()
 
 List the characteristics of all active pwm channels.
-<br><br><br>
+
+```python
+import machine
+
+freq = 100000
+
+p1=machine.PWM(0)
+p2=machine.PWM(1)
+p3=machine.PWM(2)
+p4=machine.PWM(9)
+p1.init(pin=20, freq=10000, duty=0.2)
+p2.init(pin=21, freq=20000, duty=0.4)
+p3.init(pin=18, freq=40000, duty=0.6)
+p4.init(pin=19, freq=10e6, duty=0.25, start=True)
+
+p3.start_group()
+machine.PWM.list()
+```
+```console
+PWM(0 [0:0]) pin=20, freq=10000.000 Hz, duty=0.200 (step=<0.001), active=True)
+PWM(1 [0:1]) pin=21, freq=20000.000 Hz, duty=0.400 (step=<0.001), active=True)
+PWM(2 [0:2]) pin=18, freq=40000.000 Hz, duty=0.600 (step=<0.001), active=True)
+PWM(9 [2:1]) pin=19, freq=10081632.653 Hz, duty=0.245 (step=0.020), active=True)
+```
+<br><br>
 
 ## Examples
 
