@@ -249,7 +249,7 @@ p4.start_group()
 
 ***
 
-Start 4 pwm channels, all with 100 kHz frequency and 50% duty cycles, **shifted in phase**.
+Start 4 pwm channels, all with 100 kHz frequency and 50% duty cycles, **shifted in phase** by 10% of the `p1` period.
 ```python
 import machine
 
