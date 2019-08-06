@@ -16,6 +16,7 @@
     * [[Slave example|slave_example]]
   * [[UART|uart]]
   * [[Timer|timer]]
+  * [[PWM|pwm]]
 * [[Network support|network]]
     * [[WiFi interface|wifi]]
     * [[GSM interface|gsm]]
@@ -52,6 +53,7 @@
 [slave_example]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/slave_example
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
 [timer]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/timer
+[pwm]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pwm
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
 [wifi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/wifi
 [gsm]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/gsm
