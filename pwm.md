@@ -145,7 +145,7 @@ PWM(9 [2:1]) pin=19, freq=10081632.653 Hz, duty=0.245 (step=0.020), active=True)
 ***
 
 Start 4 pwm channels, all of 100 kHz and 50% duty cycle.<br>
-PWM channels have different phased as they are all started at different times.
+PWM channels have different phase as they are all started at different times.
 ```python
 import machine
 
