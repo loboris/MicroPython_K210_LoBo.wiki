@@ -12,7 +12,7 @@
 * each pwm cnannel can have its own frequency and duty cacle
 * K210 timer peripheral is used (in pwm mode)
 * 12 pwm channels are divided into 3 groups of 4 channels, each group using separate hw timer
-* all timers in the same group can be started synchroneousely (all have the same phase)
+* all timers in the same group can be started synchronously (all have the same phase)
 * timer in the same group can be started with some phase shift
 
 ***
