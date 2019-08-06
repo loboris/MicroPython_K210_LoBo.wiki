@@ -31,7 +31,7 @@
 Creates pwm object and reserves the pwm channel.<br>
 PWM must be started with `pwm.init()` or `pwm.start()`<br>
 `channel` pwm channel number<br>
-Range: `0 ~ 12`<br>
+Range: `0 ~ 11`<br>
 
 ## Methods
 
