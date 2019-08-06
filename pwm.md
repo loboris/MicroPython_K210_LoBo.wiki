@@ -108,7 +108,7 @@ Each next channel in the group will be delayed by **`1/pwm_frequency` * `delay`*
 `delay` range: `0.01` ~ `0.99`.
 <br><br>
 
-## machine.PWM.list()
+### machine.PWM.list()
 
 List the characteristics of all active pwm channels.
 
