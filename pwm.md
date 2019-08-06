@@ -44,12 +44,12 @@ PWM must be started with `pwm.init()` or `pwm.start()`<br>
 
 ### pwm.init(args)
 
-| Arg | Description |
+| Argument | Description |
 | :---: | :--- |
-| `pin` | mandatory; K210 gpio number to be used as pwm output |
+| `pin` | _mandatory_; K210 gpio number to be used as pwm output |
 | `invert` | *optional*; invert the pin output.<br>Default: `False`<br>Can be used to create pwm outputs with inverted phase |
 | `freq` | *optional*; pwm frequeny in Hz<br>Default `1000`<br>Range: 0.25 Hz ~ 100 MHz |
-| `duty` | *optional*; pwm duty cycle<br>Default: `0.5`<br>Range: `0.0` ~ `1.0` |
+| `duty` | *optional*; pwm duty cycle<br>Value: _`duty percentage`_ `/` `100`<br>Default: `0.5`<br>Range: `0.0` ~ `1.0` (`0% ~ 100%`) |
 | `start` | *optional*; start the PWM immediately<br>Default: `False` |
 
 All arguments must be given as kw arguments (`arg=value`).
