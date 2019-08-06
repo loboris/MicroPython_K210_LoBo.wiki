@@ -24,7 +24,7 @@
 
 <br>
 
-## Create the pwm instance object
+## Create the PWM instance object
 
 ### pwm = machine.PWM(channel)
 
