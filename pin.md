@@ -11,16 +11,16 @@ This class includes support for using K210 **gpios**<br>
 * Each IO is an independent interrupt source
 * Edge-triggered or level-triggered interrupt support
 * Each IO can be assigned to one of the 48 pins on the FPIOA
-* Configurable pull-up and pull-down resistors, or high impedance mode
+* Configurable pull-up and pull-down resistors, or high impedance in input mode
 
 <br>
 
 ## Create the Pin instance object
 
-### `pin = machine.Pin(gpio [,mode] [,pull] [,value=None] [,handler=None] [,trigger=machine.Pin.DISABLE] [,debounce=0] [,acttime=0])`
+### `pin = machine.Pin(gpio [,args])`
 
 | Argument | Description |
-| - | - |
+| :---: | :--- |
 | `gpio` | gpio number, if invalid gpio number is entered, an exception will be raised |
 | `mode` | _optional_; pin operating mode<br>use one of the constants: `IN`, `OUT`<br>default: `IN` |
 | `pull` | _optional_; activate internal pull resistor if pin is configured as input<br>use one of the constants: `PULL_UP`, `PULL_DOWN`, `PULL_FLOAT`<br>default: `PULL_FLOAT` |
@@ -38,11 +38,17 @@ Arguments `value`, `handler`, `trigger`, `debounce` must be given as **kw** argu
 
 <br>
 
-### `pin.init([,mode] [,pull] [,value=None] [,handler=None] [,trigger=machine.Pin.DISABLE] [,debounce=0])`
+### `pin.init([args])`
 
 Change the pin configuration and options after the pin instance object was created.
 
-For arguments description see _Create the Pin instance object_
+For arguments description see _Create the Pin instance object_ above.
+
+<br>
+
+### `pin.deinit()`
+
+Deinitialize the Pin object, free all resources..
 
 <br>
 
@@ -61,4 +67,17 @@ It the `val` argument is given, set the pin level. `val` can be `0`, `1`, `False
 Returns the pin level at the time when the last interrupt occured.<br>
 Can be used inside the interrupt handling function.
 
+<br>
+
+### `pin.irqenable(True|False)`
+
+Enable or disable pin interrupt.
+
+<br>
+
+### `pin.stat([reset])`
+
+Returns the pin interrupt counters tuple:<br>
+**`(pin, gpio_id, num_interrupts, num_callbacks, num_missed_cb)`**<br>
+It the _optional_ agumetn `reset` is `True`, resets all interrupt counters.
 
