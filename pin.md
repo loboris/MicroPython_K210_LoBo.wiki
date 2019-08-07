@@ -26,7 +26,7 @@ This class includes support for using K210 **gpios**<br>
 | `pull` | _optional_; activate internal pull resistor if pin is configured as input<br>use one of the constants: `PULL_UP`, `PULL_DOWN`, `PULL_FLOAT`<br>default: `PULL_FLOAT` |
 | `value` | _optional_; set the initial value for an output pin; default: do not set |
 | `handler` | _optional_; Pin irq callback function<br>If set, the pin **interrupt** will be enabled and the given function will be called on interrupt<br>default: no irq enabled |
-| `trigger` | _optional_; the pin interrupt mode<br>use on of the constants: `IRQ_DISABLE`, `IRQ_RISING`, `IRQ_FALLING`, `IRQ_ANYEDGE`<br>default: `IRQ_DISABLE` |
+| `trigger` | _optional_; the pin interrupt mode<br>use on of the constants: `IRQ_DISABLE`, `IRQ_RISING`, `IRQ_FALLING`, `IRQ_ANYEDGE`<br>default: `IRQ_DISABLE`<br>_Note:_ Level interrupts are currently not enabled.|
 | `debounce` | _optional_; debounce time on pin interrupt in micro seconds, `0` for debounce disable<br>valid range: 100 - 500000 &micro;s<br>default: `0` |
 
 Only `gpio` argument is required, all the other are optional and will be set to the default values if not given.<br>
