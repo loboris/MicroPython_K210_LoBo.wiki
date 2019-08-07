@@ -17,6 +17,7 @@
   * [[UART|uart]]
   * [[Timer|timer]]
   * [[PWM|pwm]]
+  * [[Onewire/DS18x20|onewire]]
 * [[Network support|network]]
     * [[WiFi interface|wifi]]
     * [[GSM interface|gsm]]
@@ -54,6 +55,7 @@
 [uart]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/uart
 [timer]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/timer
 [pwm]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/pwm
+[onewire]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/onewire
 [build]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/build
 [wifi]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/wifi
 [gsm]: https://github.com/loboris/MicroPython_K210_LoBo/wiki/gsm
