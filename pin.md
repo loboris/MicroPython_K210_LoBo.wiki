@@ -21,7 +21,7 @@ This class includes support for using K210 **gpios**<br>
 
 | Argument | Description |
 | :---: | :--- |
-| `gpio` | gpio number, if invalid gpio number is entered, an exception will be raised |
+| `gpio` | gpio number, if invalid or used gpio number is entered, an exception will be raised |
 | `mode` | _optional_; pin operating mode<br>use one of the constants: `IN`, `OUT`<br>default: `IN` |
 | `pull` | _optional_; activate internal pull resistor if pin is configured as input<br>use one of the constants: `PULL_UP`, `PULL_DOWN`, `PULL_FLOAT`<br>default: `PULL_FLOAT` |
 | `value` | _optional_; set the initial value for an output pin; default: do not set |
