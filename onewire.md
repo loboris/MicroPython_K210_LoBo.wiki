@@ -145,9 +145,15 @@ Supported devices: **DS18B20**, **DS18S20**, **DS1822** and **DS28EA00**
 ```python
 >>> ds0 = machine.Onewire.ds18x20(ow, 0)
 >>> ds0
+```
+```console
 ds18x20(Pin=25, OW Device=0, Type: DS18B20, Resolution=10bits, ROM code=6e000000c86a8e28, Parasite power: True)
+```
+```python
 >>> ds1 = machine.Onewire.ds18x20(ow, 0)
 >>> ds1
+```
+```console
 ds18x20(Pin=25, OW Device=1, Type: DS18B20, Resolution=10bits, ROM code=02000000c82a8928, Parasite power: True)
 ```
 <br>
@@ -296,9 +302,9 @@ Return the device's ROM code as hex string.
 
 ### ds.get_pwrmode()
 
-Return device pover mode:<br>
-`0` device operates in parasite power mode<br>
-`255` device operates in normal power mode<br>
+Return device pover mode status:<br>
+`0` device operates in **parasite power** mode<br>
+`255` device operates in **normal** (powered) mode<br>
 `2` device not responding<br>
 `3` error<br>
 
