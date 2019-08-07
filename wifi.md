@@ -39,7 +39,7 @@ Enable or disable low level wifi module communication logging.
 ### wifi.start(tx, rx, baudrate=115200, ssid, password, wait=False)
 
 Starts the wifi interface and connects to the given acces point.<br>
-`ry` and `tx` must be set to the K210 gpios to which the ESP8266 module is connected.<br>
+`rx` and `tx` must be set to the K210 gpios to which the ESP8266 module is connected.<br>
 `ssid` and `password` must be set according to your acces point credentials.<br>
 Optional `wait` argument can be set to `True` to wait for wifi initialization to finish. If `False`, the method will return imediatelly.<br>
 If the ESP8266 baudrate is different than selected, it will be automatically detected and selected instead.<br>
