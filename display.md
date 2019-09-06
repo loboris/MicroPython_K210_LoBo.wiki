@@ -24,7 +24,8 @@ After initialization, the framebuffer is used and `tft.useFB()` command can be u
 ## Colors
 
 **Color** values are given as 16 bit integer numbers, coded as 5-6-5 RGB values.<br>
-For example: **0xF800** represents the RED color.
+For example: **0xF800** represents the RED color.<br>
+Color values can also be given as a **tuple** of RGB values, for example `(255, 0, 0)` (red collor).
 
 The following color constants are defined and can be used as color arguments: 
 
@@ -298,6 +299,12 @@ Arguments
 * **hue**: float: any number, the floor of this number is subtracted from it to create a fraction between 0 and 1. This fractional number is then multiplied by 360 to produce the hue angle in the HSB color model.
 * **saturation**: float; 0 ~ 1.0
 * **brightness**: float; 0 ~ 1.0
+
+
+### `tft.rgb2color(color_tuple)`
+
+Converts the RGB components of a color given as a **tuple** `(R, G, B)` to the 16-bit RGB565 value used by TFT.<br>
+Returns 16-bit integer value suitable to be used as color argument.
 
 
 ### `tft.get_bg()`
