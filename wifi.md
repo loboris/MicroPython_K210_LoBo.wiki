@@ -4,7 +4,7 @@
 
 ## Class `wifi`
 
-**wifi** wifi module enables assessing the network resources using the ESP8266/ESP8285.<br>
+**wifi** module enables assessing the network resources using the ESP8266/ESP8285.<br>
 Some K210 boards (like MAIX-M1, DanDock) already have ESP8266 attached to K210 UART.<br>
 For other boards, any ESP8266/ESP8285 board or module can be simply attached, only Tx, Rx and GND are needed.<br>
 [ESP-01M](https://www.electrodragon.com/product/esp-01m-wifi-module-esp8285-1mb-vertical-design/) is recommended, as it is small and easy to connect.<br>
