@@ -36,7 +36,7 @@ You will not be able to use `git pull` to update the repository, but otherwise t
 
 > Depending on your Linux installation, you may need to install some additional packages:
 > ```
-> sudo apt install git cmake build-essential xz-utils python3 python3-serial wget zip
+> sudo apt install git cmake build-essential xz-utils python3 python3-serial wget zip libncurses5-dev
 
 > _**Kendryte toolchain** will be automatically downloaded and unpacked on **first run** of **BUILD.sh** script.<br> It can take some time on slow Internet connection (~32 MB will be downloaded)._<br>
 > _**kendryte-freertos-sdk** is included in the repository._
