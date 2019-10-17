@@ -17,7 +17,30 @@
 
 ---
 
+To enable using the boards USB->UART adapter as regular user it is recommended to create **udev** rules for USB2UART adapters.<br>
+In `/etc/udev/rules.d` create new rules file, for example, `90-usbuart.rules` and put the following content in it:<br>
+```
+# Rules for USB->UART adapters
+# CP210X USB UART
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE:="0666"
+# FT232R USB UART
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE:="0666"
+# FT231XS USB UART
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", MODE:="0666"
+# Prolific Technology, Inc. PL2303 Serial Port
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="2303", MODE:="0666"
+# QinHeng Electronics HL-340 USB-Serial adapter
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", MODE:="0666"
+```
+
+To apply the new rules immediatelly execute:
+```console
+sudo udevadm control --reload-rules && udevadm trigger
+```
+
 <br>
+
+---
 
 ## Clone the MicroPython repository
 
