@@ -14,7 +14,7 @@
 
 Building on **arm** (Linux) platforms is supported.<br><br>
 Building on **Mac OSX** is supported.<br>
-Some prerequisities are reguired, you may run `OSX_pre.sh` to get them.
+Some prerequisities are required, you may run `OSX_pre.sh` to get them.
 
 ---
 
