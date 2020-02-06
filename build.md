@@ -85,8 +85,8 @@ To build the MicroPython firmware, run:
 | `-v`, `--verbose` | build verbose (show some info during build) |
 | `-V`, `--VERBOSE` | be more verbose |
 | `-jN` | build using multiple threads, if set, the build will be much faster (`N`=2~16) |
-| `-m`, `--menuconfig` | start **menuconfig** interactive system to configure MicroPython build options |
-| `-n`, `--nofsimage` | do not include filesystem image in `MicroPython.kfpkg` |
+| `-m`<br>`--menuconfig` | start **menuconfig** interactive system to configure MicroPython build options |
+| `-n`<br>`--nofsimage` | do not include filesystem image in `MicroPython.kfpkg` |
 
 ---
 
