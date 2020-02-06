@@ -49,11 +49,19 @@ sudo udevadm control --reload-rules && udevadm trigger
 git clone https://github.com/loboris/MicroPython_K210_LoBo.git
 ```
 
+> If you don't need all the repository history, you can use `--depth=1` option to download only the latest commits.<br>This will result in much smaller cloned repository size:
+> ```console
+> git clone --depth=1 https://github.com/loboris/MicroPython_K210_LoBo.git
+> ```
+
 <br>
 
-You can also download the repository as a zip file (using `Clone or download` button on the first repository page) and unpack it to some directory.<br>
+You can also download the repository as a zip file using **`Clone or download`** button on the first repository page and unpack it to some directory.<br>
 You will not be able to use `git pull` to update the repository, but otherwise the building process is the same.
+
 <br><br>
+
+---
 
 ## Build the MicroPython firmware
 <br>
