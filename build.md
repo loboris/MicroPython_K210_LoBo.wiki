@@ -144,7 +144,7 @@ The build process by default runs silently. If you wont to see more messages run
 
 **To flash the built firmware to your K210 board, run:**
 ```
-./ktool.py -p /dev/ttyUSB0 -b 2000000 -t MaixPy.bin
+./ktool.py -p /dev/ttyUSB0 -b 2000000 -t MicroPython.bin
 ```
 
 Change */dev/ttyUSB0* to the port used to connect to the board if needed.<br>
