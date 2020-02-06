@@ -12,8 +12,9 @@
 
 ---
 
-> Some issues were reported when running the build on other than Ubuntu distributions.<br>
-> Until solved, if you have issues (please report), either install Ubuntu in virtual machine, or, if you are familiar with **Docker**, use the Docker image **`loboris/ubuntu_micropython`**.<br>The image has everithing installed to run the build, runs as user `mpy` and starts in `/home/mpy/MicroPython_K210_LoBo/k210-freertos`.
+Building on **arm** (Linux) platforms is supported.<br><br>
+Building on **Mac OSX** is supported.<br>
+Some prerequisities are reguired, you may run `OSX_pre.sh` to get them.
 
 ---
 
@@ -71,128 +72,69 @@ To build the MicroPython firmware, run:
 ./BUILD.sh
 ```
 `BUILD.sh` accepts some arguments:<br>
-`-v` build verbose (show some info during build)<br>
-`-V` be more verbose<br>
-`-jN` build using multiple threads, if set, the build will be much faster (`N`=2~8)
+
+| Argument | Description |
+| :--- | :--- |
+| `-v`, `--verbose` | build verbose (show some info during build) |
+| `-V`, `--VERBOSE` | be more verbose |
+| `-jN` | build using multiple threads, if set, the build will be much faster (`N`=2~16) |
+| `-m`, `--menuconfig` | start **menuconfig** interactive system to configure MicroPython build options |
+| `-n`, `--nofsimage` | do not include filesystem image in `MicroPython.kfpkg` |
 
 ---
 
-Here is example of clone session:
-```
-boris@UbuntuMate:~$ git clone https://github.com/loboris/MicroPython_K210_LoBo.git
+```console
+boris@UbuntuMate:$ git clone https://github.com/loboris/MicroPython_K210_LoBo.git
 Kloniranje u 'MicroPython_K210_LoBo'...
-remote: Enumerating objects: 112, done.
-remote: Counting objects: 100% (112/112), done.
-remote: Compressing objects: 100% (103/103), done.
-remote: Total 2232 (delta 9), reused 53 (delta 6), pack-reused 2120
-Primanje objekata: 100% (2232/2232), 36.72 MiB | 7.63 MiB/s, završeno.
-Razrješavanja delta: 100% (812/812), završeno.
-boris@UbuntuMate:~$ cd MicroPython_K210_LoBo/k210-freertos
-boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ ./BUILD.sh
-Downloading kendryte-toolchain, please wait ...
+remote: Enumerating objects: 260, done.
+remote: Counting objects: 100% (260/260), done.
+remote: Compressing objects: 100% (245/245), done.
+remote: Total 3180 (delta 26), reused 89 (delta 9), pack-reused 2920
+Primanje objekata: 100% (3180/3180), 135.92 MiB | 8.03 MiB/s, završeno.
+Razrješavanja delta: 100% (1274/1274), završeno.
+boris@LoBo2_Razno/K210_razvoj/testiranje$ 
+boris@UbuntuMate:$ cd MicroPython_K210_LoBo/k210-freertos
+boris@UbuntuMate:MicroPython_K210_LoBo/k210-freertos$ ./BUILD.sh
+=====[ BUILD: Building on Linux UbuntuMate 5.3.0-28-generic #30~18.04.1-Ubuntu SMP Fri Jan 17 06:14:09 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
+Downloading kendryte-toolchain (kendryte-toolchain_v2a.tar.xz), please wait ...
 Unpacking kendryte-toolchain
 'kendryte-toolchain' prepared, ready to build
-===[ 'mklfs' created ]===
-===[ BUILDING MicroPython FIRMWARE ]===
-.
-.
-===[ Creating 'MaixPy.kfpkg' ]===
-===[ kfpkg created ]===
+=====[ BUILD: compiling 'menuconfig' files
+=====[ BUILD: OK
+=====[ BUILD: Creating 'k210.config.h'
+=====[ BUILD: Configuration files created.
+=====[ BUILD: compiling 'mklfs'
+=====[ BUILD: ok.
+=====[ BUILD: File system image created
+=====[ BUILD: compiling 'mpy-cross'
+=====[ BUILD: ok.
+=====[ BUILD: 3 MB firmware
 
-------------------------------------------------
+=====[ BUILD: UPDATE mk files
+
+===========================================
+=====[ BUILD: BUILDING MicroPython FIRMWARE
+===========================================
+
+=====[ BUILD: Creating 'MicroPython.kfpkg'
+=====[ BUILD: kfpkg created
+
+---------------------------------------------------
    text	   data	    bss	    dec	    hex	filename
-1400486	  45745	4007272	5453503	 5336bf	MaixPy
-------------------------------------------------
+1723890	  48349	 174384	1946623	 1db3ff	MicroPython
+---------------------------------------------------
 
-============================
-====== Build finished ======
-            version: 1.11.5
- Firmware file size: 1454080
- Flash FS starts at: 4194304
-============================
-boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ 
-
+=============================
+====== Build finished =======
+            version: 1.12.01
+ Firmware file size: 1777664
+     Firmware CRC32: 877d8696
+ Flash FS starts at: 5242880
+=============================
+boris@UbuntuMate:/MicroPython_K210_LoBo/k210-freertos$ 
 ```
+
 The build process by default runs silently. If you wont to see more messages run with the `-v` option.
-```
-boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ ./BUILD.sh -V
-===[ 'mklfs' created ]===
-===[ BUILDING MicroPython FIRMWARE ]===
-.
-.
------[ source k210_env ... ]-----
------[ k210_env export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin/ ... ]------
-=====[ PLATFORM_MK ./mpy_support/k210.mk ./platform/drivers/k210.mk ./third_party/k210.mk ./third_party/spiffs/k210.mk ./k210.mk ]=====
-=====[ Compiling  docs mpy_support platform third_party ... ]=====
-=====[ compile  docs mpy_support platform third_party . ]=====
-=====[ AllDirs  ... ]======
-=====[ drivers/ ]======
-=====[ sdk/ ]======
-=====[ CUR_DIR  ... ]=====
--- Check for RISCV toolchain ...
--- Using /home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin RISCV toolchain
--- The C compiler identification is GNU 8.2.0
--- The CXX compiler identification is GNU 8.2.0
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- Configuring done
--- Generating done
--- Build files have been written to: /home/boris/MicroPython_K210_LoBo/k210-freertos/platform/sdk/build
-Scanning dependencies of target hal
-[  3%] Built target hal
-Scanning dependencies of target lwipcore
-[ 65%] Built target lwipcore
-...
-...
-=====[ update mk file ... ]=====
-=====[ CUR_DIR  ... ]======
-GEN build/genhdr/mpversion.h
-GEN build/genhdr/moduledefs.h
-GEN build/genhdr/qstr.i.last
-GEN build/genhdr/qstr.split
-GEN build/genhdr/qstrdefs.collected.h
-QSTR updated
-GEN build/genhdr/qstrdefs.generated.h
-CC ../../micropython/py/mpstate.c
-CC ../../micropython/py/nlr.c
-CC ../../micropython/py/nlrx86.c
-CC ../../micropython/py/nlrx64.c
-CC ../../micropython/py/nlrthumb.c
-CC ../../micropython/py/nlrxtensa.c
-CC ../../micropython/py/nlrsetjmp.c
-CC ../../micropython/py/malloc.c
-CC ../../micropython/py/gc.c
-...
-...
-CC ../../micropython/lib/netutils/netutils.c
-CC ../../micropython/lib/timeutils/timeutils.c
-CC ../../micropython/lib/utils/sys_stdio_mphal.c
-/home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin/riscv64-unknown-elf-objcopy --output-format=binary MaixPy MaixPy.bin
-/home/boris/MicroPython_K210_LoBo/k210-freertos/../kendryte-toolchain/bin/riscv64-unknown-elf-size MaixPy
-   text	   data	    bss	    dec	    hex	filename
-1400486	  45745	4007272	5453503	 5336bf	MaixPy
-===[ Creating 'MaixPy.kfpkg' ]===
-===[ kfpkg created ]===
-
-------------------------------------------------
-   text	   data	    bss	    dec	    hex	filename
-1400486	  45745	4007272	5453503	 5336bf	MaixPy
-------------------------------------------------
-
-============================
-====== Build finished ======
-            version: 1.11.5
- Firmware file size: 1454080
- Flash FS starts at: 4194304
-============================
-boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$ 
-```
 
 ---
 
@@ -202,7 +144,7 @@ boris@UbuntuMate:~/MicroPython_K210_LoBo/k210-freertos$
 
 **To flash the built firmware to your K210 board, run:**
 ```
-./kflash.py -p /dev/ttyUSB0 -b 2000000 -t MaixPy.bin
+./ktool.py -p /dev/ttyUSB0 -b 2000000 -t MaixPy.bin
 ```
 
 Change */dev/ttyUSB0* to the port used to connect to the board if needed.<br>
@@ -212,116 +154,101 @@ With `-t` option, the `MPyTerm` terminal emulator will be started and the board 
 
 <br>
 
-MicroPython session example:
+MicroPython session example (OTA firmware):
 ```console
-M (1371) [MAIXPY]: Configuration loaded from flash
-M (9298) [MAIXPY]: Heaps: FreeRTOS=3840 KB (1196 KB free), MPy=2560 KB, other=379 KB
 
- __  __              _____  __   __  _____   __     __ 
-|  \/  |     /\     |_   _| \ \ / / |  __ \  \ \   / /
-| \  / |    /  \      | |    \ V /  | |__) |  \ \_/ / 
-| |\/| |   / /\ \     | |     > <   |  ___/    \   /  
-| |  | |  / ____ \   _| |_   / . \  | |         | |   
-|_|  |_| /_/    \_\ |_____| /_/ \_\ |_|         |_|
-------------------------------------------------------
+* Find applications in MAIN parameters
+    0: '    MicroPython', @ 0x00010000, size=1794048, not checked, NOT ACTIVE
+    1: '    MicroPython', @ 0x00280000, size=1789952, App ok, ACTIVE
+* Loading app from flash at 0x00280000 (1789952 B)
+* Starting at 0x80000000 ...
 
-MaixPy-FreeRTOS by LoBo v1.11.4
--------------------------------
-MicroPython 1.11.4 (ac4b72e-dirty) built on 2019-07-09; Sipeed_board with Kendryte-K210
+M (3678) [K210_MAIN]: Default flash configuration set
+M (8453) [K210_MAIN]: OTA used: loaded firmware from 0x00280000, size=1789952
+
+RISC-V Kendryte --------------------------------------------- 
+ _    _   _____   _   ______    ___   ___   ______   _     _  
+( )  / ) (___  ) ( ) (  __  )  (   \ /   ) (  __  ) ( )   ( ) 
+| |_/ /   ___| | | | | |  | |  | |\ \ /| | | |__| |  \ \_/ /  
+|  _ )   ( ____) | | | |  | |**| | \_/ | | |  ____)   \   /   
+| | \ \  | |___  | | | |__| |  | |     | | | |         | |    
+(_)  \_) (_____) (_) (______)  (_)     (_) (_)         (_)    
+------------------------------------------------------------- 
+MicroPython-FreeRTOS by LoBo v1.12.01
+-------------------------------------
+
+MicroPython 1.12.01 (9d99740-dirty) built on 2020-02-06; Sipeed_board with Kendryte-K210
 Type "help()" for more information.
 >>> help('modules')
-__main__          io                sys               upip_utarfile
-_thread           json              time              upysh
-array             machine           ubinascii         urandom
-binascii          math              ucollections      ure
-board             microWebSocket    ucryptolib        uselect
-builtins          microWebSrv       uctypes           usocket
-cmath             microWebTemplate  uerrno            usqlite3
-collections       micropython       uftpserver        ustruct
-display           network           uhashlib          utime
-font10            os                uheapq            utimeq
+__main__          json              time              upip_utarfile
+_thread           machine           uarray            upysh
+binascii          math              ubinascii         urandom
+board             microWebSocket    ucollections      ure
+builtins          microWebSrv       ucryptolib        uselect
+camera            microWebTemplate  uctypes           usocket
+cmath             micropython       uerrno            ussl
+collections       network           uftpserver        ustruct
+display           os                uhashlib          utime
+font10            ota               uheapq            utimeq
 font6             pye               uio               uzlib
 framebuf          re                ujson             writer
-freesans20        socket            uos               ymodem
-gc                ssd1306           upip
+freesans20        socket            ulab              ymodem
+gc                ssd1306           uos
+io                sys               upip
 Plus any modules on the filesystem
->>> 
->>> 
-paste mode; Ctrl-C to cancel, Ctrl-D to finish
-=== import _thread, utime, machine, gc, micropython, os
-=== 
-=== def test(led, sleep_time=3000):
-===     notif_exit = 4718
-===     ld = machine.Pin(led, machine.Pin.OUT)
-===     ld.value(1)
-===     while 1:
-===         notif = _thread.getnotification()
-===         if notif == notif_exit:
-===             print("[{}] Exiting".format(_thread.getSelfName()))
-===             ld.value(1)
-===             utime.sleep_ms(100)
-===             return
-===         elif notif == 777:
-===             print("[{}] Forced EXCEPTION".format(_thread.getSelfName()))
-===             ld.value(1)
-===             utime.sleep_ms(1000)
-===             zz = 234 / 0
-===         utime.sleep_ms(sleep_time)
-===         ld.value(0)
-===         utime.sleep_ms(200)
-===         ld.value(1)
-=== 
-=== th1 = _thread.start_new_thread("Test1", test, (machine.Pin.LEDR, 2000))
-=== #utime.sleep_ms(1000)
-=== th2 = _thread.start_new_thread("Test2", test, (machine.Pin.LEDG, 2500))
-=== #utime.sleep_ms(1000)
-=== th3 = _thread.start_new_thread("Test3", test, (machine.Pin.LEDB, 3300))
-=== 
->>> 
+>>> import machine, _thread
 >>> _thread.list()
 
-Total system run time: 144.678 s, number of tasks running: 7
+Total system run time: 153.008 s, number of tasks running: 4
 MicroPython threads:
 -------------------------------------------------------------------------------------------------------------------
 ID(handle) Proc             Name      State  Stack  Used MaxUsed PyStack   Used    Type Priority Run time (s)   (%)
 -------------------------------------------------------------------------------------------------------------------
-2148930632    0            Test3    running   8192  3216    3464    4096    128  PYTHON        8        0.346  0.24
-2148915528    0            Test2    running   8192  3216    3464    4096    128  PYTHON        8        0.353  0.24
-2148900424    0            Test1    running   8192  3216    3576    4096    128  PYTHON        8        0.363  0.25
-2151627528    0       MainThread*   running  32768  2080    2664    4096     64    MAIN        8        0.709  0.49
+2150748512    0       MainThread*   running  32768  1024    2680    4096     64    MAIN        8        0.571  0.37
 
 FreeRTOS tasks running:
 -------------------------------------------------------------------------------
 ID(handle) Proc             Name     State MinStack Priority Run time (s)   (%)
 -------------------------------------------------------------------------------
-2151627528    0     main_mp_task   Running    30104       15        0.709  0.49
-2148915528    0            Test2     Ready     4728        8        0.353  0.24
-2148900424    0            Test1     Ready     4616        8        0.363  0.25
-2148930632    0            Test3     Ready     4728        8        0.346  0.24
-2152821640    0             IDLE     Ready     7416        0      142.885 98.76
-2152823752    1             IDLE     Ready     7416        0        0.000  0.00
-2148967032    0    hal_tick_task   Blocked     7432        1        0.001  0.00
+2150748512    0     main_mp_task   Running    30088       15        0.571  0.37
+2149279736    0             IDLE     Ready     7416        0      152.421 99.62
+2149281848    1             IDLE     Ready     7416        0        0.000  0.00
+2150713248    0    hal_tick_task   Blocked     7432        1        0.001  0.00
 -------------------------------------------------------------------------------
-FreeRTOS heap: Size: 3932160, Free: 1210808, Min free: 1189024
+FreeRTOS heap: Size: 5238784, Free: 862616, Min free: 795280
+  System heap: Free: 777216
 
+>>> machine.state()
+ PLL0: 988000000, PLL1: 806000000,  PLL2:  45066666, SPI3clk: 494000000
+ APB0: 247000000, APB1: 247000000,  ACLK: 494000000,    HCLK: 494000000
+  CPU: 494000000,  KPU: 403000000
+SRAM0: 494000000 (ACLK/1)
+SRAM1: 494000000 (ACLK/1)
+
+Current SPI Flash speed: 35285714 Hz
+RAM buffer of 4096 bytes at 0x80300000
+OTA used: loaded firmware from 0x00280000, size=1789952
+Heaps: FreeRTOS=5116 KB (842 KB free), MPy=4220 KB, other=759 KB
 >>> 
 >>> machine.mpy_config()
 
-Current MicroPython configuration:
-----------------------------------
- MPy version code: 011103
-Two MPy instances: False
-     PyStack used: True
-  MPy#1 heap size: 2560 KB
-  MPy#2 heap size: 0 KB
-     PyStack size: 4096 B
-   MPy stack size: 32768 B
-    CPU frequency: 400 MHz
-    REPL baudrate: 115200 bd
-     But menu pin: 17
-Default log level: 2 (LOG_WARN)
-       VM divisor: 32
-(False, True, 2621440, 0, 4096, 32768, 400000000, 115200, 17, 2, 32)
+MicroPython configuration:
+--------------------------
+   MPy version code: 011112
+  Two MPy instances: False
+       PyStack used: True
+Available heap size: 4220 KB
+      MPy heap size: 4220 KB
+       PyStack size: 4096 B
+     MPy stack size: 32768 B
+      CPU frequency: 400 MHz
+      REPL baudrate: 115200 bd
+      Boot menu pin: 15
+  Default log level: 2 (LOG_WARN)
+     Use log colors: 1 (True)
+         VM divisor: 32 bytecodes
+(False, True, 4321280, 4321280, 0, 4096, 32768, 400000000, 115200, 15, 2, True, 32)
+>>> 
 >>> 
 >>> machine.reset_reason()
 (8, 'External pin reset')
