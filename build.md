@@ -59,7 +59,6 @@ git clone https://github.com/loboris/MicroPython_K210_LoBo.git
 You can also download the repository as a zip file using **`Clone or download`** button on the first repository page and unpack it to some directory.<br>
 You will not be able to use `git pull` to update the repository, but otherwise the building process is the same.
 
-<br><br>
 
 ---
 
